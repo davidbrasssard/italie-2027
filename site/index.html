@@ -31,6 +31,43 @@ body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
 header{ display:flex; align-items:center; gap:10px 22px; flex-wrap:wrap; padding:10px 18px; border-bottom:1px solid var(--line); }
 header h1{ font-family:var(--serif); font-size:26px; margin:0; line-height:1; }
 header .sum{ color:var(--muted); }
+#tripBtn{ display:inline-flex; align-items:center; gap:8px; width:220px; max-width:100%; box-sizing:border-box; padding:6px 10px; font-size:15px; line-height:1.35; font-weight:500; border-radius:8px; }
+#tripBtn span{ flex:1; text-align:left; }
+#tripBtn[hidden]{ display:none; }
+#tripBtn span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#trips{ width:min(560px,94vw); }
+#trList{ display:flex; flex-direction:column; gap:10px; margin:10px 0 14px; }
+#trList .trrow{ display:flex; gap:8px; align-items:stretch; }
+#trList .trrow .main{ flex:1; min-width:0; }
+#trList .btn{ display:flex; justify-content:space-between; align-items:center; text-align:left; font-size:18px; padding:14px 16px; border-radius:10px; }
+#trList .btn.ibtn{ justify-content:center; padding:0 14px; }
+#trList .btn.ibtn .ic{ width:22px; height:22px; }
+#trList .btn.on{ border-color:#1f5f99; box-shadow:0 0 0 2px #1f5f99 inset; font-weight:700; }
+#trList .btn.new{ border-style:dashed; color:#1f5f99; font-weight:600; justify-content:flex-start; gap:10px; }
+#trList .btn small{ color:var(--muted); font-weight:400; font-size:14px; }
+#trips .trpanel{ border-top:1px solid var(--line); margin-top:6px; padding-top:6px; }
+#trips .trpanel p{ font-size:16px; line-height:1.45; margin:10px 0 0; }
+#trips .edf .sub{ font-size:16px; }
+#trips input{ font-size:18px; padding:12px 14px; }
+#trips .edkey{ display:block; font-size:16px; margin:6px 0 0; }
+#trips .cfact{ margin-top:16px; }
+#trips .cfact .btn{ font-size:17px; padding:12px 18px; }
+#trips .small{ font-size:15px; }
+#params{ width:min(660px,94vw); }
+#params .edf .sub{ font-size:16px; font-weight:600; }
+#params input,#params textarea,#params select{ font-size:17px; padding:10px 12px; }
+#params textarea{ line-height:1.4; }
+#params .psrow{ display:flex; gap:22px; flex-wrap:wrap; }
+#params .psrow .edf{ flex:1 1 220px; }
+#params .rep{ display:flex; align-items:center; gap:8px; font-size:17px; }
+#params .opt{ font-weight:400; color:var(--muted); font-size:15px; }
+#params .airrow{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+#params .seg{ border:1px solid rgba(127,127,127,.4); background:transparent; color:inherit; border-radius:8px; padding:10px 18px; font-size:16px; cursor:pointer; }
+#params .seg[aria-pressed="true"]{ background:#141413; color:#fff; border-color:#141413; }
+#params .edkey{ display:block; font-size:16px; margin:10px 0 0; }
+#params .cfact{ margin-top:16px; }
+#params .cfact .btn{ font-size:17px; padding:12px 18px; }
+#params .small{ font-size:15px; }
 .tools{ margin-left:auto; display:flex; gap:8px; align-items:center; color:var(--muted); font-size:14px; flex-wrap:wrap; }
 .btn{ font:inherit; font-size:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:8px; padding:5px 10px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:5px; }
 .btn:hover{ border-color:var(--muted); }
@@ -464,6 +501,7 @@ a.tl:hover{ text-decoration-color:var(--ink); }
 .rchip .cnt{ color:var(--muted); }
 .rchip[aria-pressed="true"]{ background:var(--ink); color:var(--card); border-color:var(--ink); }
 .rchip[aria-pressed="true"] .cnt{ color:var(--card); opacity:.8; }
+.rnav:disabled{ opacity:.35; cursor:default; }
 .rnav{ flex:none; width:30px; height:30px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:20px; line-height:1; cursor:pointer; }
 .rhead{ margin:2px 0 10px; }
 .rhead h2{ font-family:var(--serif); font-size:22px; margin:0; line-height:1.1; }
@@ -565,6 +603,10 @@ footer{ padding:6px 18px; color:var(--muted); font-size:13px; border-top:1px sol
 .bwrap{ position:relative; width:28px; height:28px; }
 .bname{ position:absolute; left:38px; top:50%; transform:translateY(-50%); white-space:nowrap; font:700 17px/1.2 var(--sans); color:#1c2422; padding:4px 11px 5px; border-radius:0; border-left:5px solid; background:rgba(255,255,255,.94); box-shadow:0 1px 3px rgba(0,0,0,.25); }
 .bname small{ display:block; font-size:14px; font-weight:500; }
+.rlabel.rcard{ font:700 17px/1.2 var(--sans); color:#1c2422; padding:4px 11px 5px; border-radius:0; border-left:5px solid; background:rgba(255,255,255,.94); }
+.rlabel.rcard small{ display:block; font-size:14px; font-weight:500; }
+.bname.sm{ font:600 13px/1.2 var(--sans); padding:2px 8px 3px; border-left-width:4px; opacity:.95; }
+.bname.sm small{ display:none; }
 .basepin .ic{ width:15px; height:15px; }
 .basepin.prop{ border-style:dashed; opacity:.85; }
 .rlabel{ position:absolute; transform:translate(-50%,-50%); white-space:nowrap; font:700 15px/1.2 var(--sans); padding:2px 8px; border-radius:10px; background:rgba(255,255,255,.88); box-shadow:0 1px 3px rgba(0,0,0,.25); cursor:pointer; }
@@ -624,6 +666,7 @@ body.tripview #itlView{ display:block; padding:0 16px 40px; }
 .itl-d{ padding:4px 0 6px; font-size:13px; color:var(--muted); }
 .itl-d summary{ cursor:pointer; } .itl-d div{ margin-top:2px; font-size:12.5px; }
 .itl-flag{ background:var(--soft); color:var(--tip); border:1px solid var(--tip); border-radius:6px; padding:0 6px; font-size:12px; margin-left:6px; }
+.itl-tag{ border:1px solid var(--line); border-radius:8px; padding:0 6px; font-size:12px; margin-left:6px; color:var(--muted); }
 .itl-hint{ margin:10px 0 0; }
 .itl-pad{ height:45vh; }
 .itinbox.small{ width:auto; max-width:min(340px,calc(100vw - 40px)); padding:4px; }
@@ -733,6 +776,8 @@ dialog#bases > .help,dialog#route > .help{height:100%;max-height:none;box-sizing
   <symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol>
   <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
   <symbol id="i-mappin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/><path d="M12 2v2"/></symbol>
   <symbol id="i-bold" viewBox="0 0 24 24"><path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/></symbol>
@@ -774,6 +819,40 @@ dialog#bases > .help,dialog#route > .help{height:100%;max-height:none;box-sizing
   <div class="vhead"><button class="btn ibtn" id="vwClose" title="Fermer" aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button><b id="vwTitle"></b></div>
   <div id="vwBody"></div>
 </div></dialog>
+<dialog id="trips" class="help"><div class="dhead"><button class="btn ibtn" id="trClose" title="Fermer" aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button><h2>Mes voyages</h2></div>
+  <div id="trList"></div>
+  <label class="edkey" id="trKeyRow" hidden>Code d’accès <input id="trKey" autocomplete="off"></label>
+  <div id="trNew" class="trpanel" hidden>
+    <div class="edf"><span class="sub" id="trNewTitle">Nom du nouveau voyage</span><input id="trName" placeholder="Ex. Écosse 2028" aria-label="Nom du voyage" autocomplete="off"></div>
+    <div class="cfact"><button class="btn" id="trCancel">Annuler</button><button class="btn primary" id="trCreate">Créer ce voyage</button></div>
+  </div>
+  <div id="trDel" class="trpanel" hidden>
+    <p id="trDelTxt"></p>
+    <div class="edf"><span class="sub">Pour confirmer, taper le nom du voyage</span><input id="trConf" aria-label="Nom du voyage à supprimer" autocomplete="off"></div>
+    <div class="cfact"><button class="btn" id="trDelCancel">Annuler</button><button class="btn danger" id="trDelOk">Supprimer ce voyage</button></div>
+  </div>
+  <p class="small" id="trMsg"></p>
+</dialog>
+<dialog id="params" class="help"><div class="dhead"><button class="btn ibtn" id="psClose" title="Fermer" aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button><h2>Paramètres du voyage</h2><button class="btn primary ibtn" id="psSave" title="Enregistrer" aria-label="Enregistrer"><svg class="ic"><use href="#i-save"/></svg></button></div>
+  <p class="small">Ces réglages servent à toutes les demandes envoyées à ChatGPT pour <b id="psTripName"></b>. Les changer ne modifie rien de ce qui est déjà enregistré (lieux, bases, itinéraires) : seules les prochaines demandes en tiennent compte.</p>
+  <div class="edf"><span class="sub">Nom du voyage</span><input id="psNom" autocomplete="off" aria-label="Nom du voyage"></div>
+  <div class="psrow">
+    <div class="edf"><span class="sub">Date de départ approximative</span><input id="psDate" type="date" aria-label="Date de départ"><span class="small" id="psPerShow"></span></div>
+    <div class="edf"><span class="sub">Durée</span><span class="rep"><input id="psDuree" inputmode="numeric" aria-label="Durée en jours" style="width:80px;text-align:center"> jours</span></div>
+  </div>
+  <div class="edf"><span class="sub">La durée comprend</span><select id="psSens" aria-label="Ce que comprend la durée"><option value="">Non précisé (l’IA devra deviner)</option><option value="total">Le voyage au total : départ, retour et transferts compris</option><option value="surplace">Les jours sur place seulement : vols et transferts en plus</option></select></div>
+  <div class="psrow">
+  <div class="edf"><span class="sub">Aéroport de départ</span><select id="psAeroSel" aria-label="Aéroport de départ"></select>
+    <input id="psAero" placeholder="Ville ou aéroport de départ" hidden aria-label="Autre aéroport de départ" autocomplete="off"></div>
+  <div class="edf"><span class="sub">Aéroport de repli <span class="opt">(facultatif)</span></span><select id="psRepliSel" aria-label="Aéroport de repli"></select>
+    <input id="psRepli" placeholder="Ville ou aéroport de repli" hidden aria-label="Autre aéroport de repli" autocomplete="off"></div>
+  </div>
+  <div class="edf"><span class="sub">Description du voyage</span><textarea id="psDesc" rows="8" aria-label="Description du voyage" placeholder="Nos goûts, notre façon de voyager, les régions et lieux qui nous intéressent…"></textarea></div>
+  <p class="small" id="psNights"></p>
+  <label class="edkey" id="psKeyRow" hidden>Code d’accès <input id="psKey" autocomplete="off"></label>
+  <div class="cfact"><button class="btn" id="psCancel">Fermer</button><button class="btn primary" id="psSave2">Enregistrer</button></div>
+  <p class="small" id="psMsg" role="status"></p>
+</dialog>
 <dialog id="help"><div class="help">
   <div class="dhead"><button class="btn ibtn" id="helpClose" title="Fermer" aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button><h2>Aide</h2></div>
   <p style="margin:0;color:var(--muted)">Toucher un titre pour l'ouvrir ou le fermer.</p>
@@ -1003,7 +1082,7 @@ dialog#bases > .help,dialog#route > .help{height:100%;max-height:none;box-sizing
   <div id="left">
   <header>
     <h1>Mon’App Voyage</h1>
-    <span class="sum" id="sum">Chargement…</span>
+    <button class="btn" id="tripBtn" hidden aria-label="Mes voyages : changer ou créer un voyage"><svg class="ic"><use href="#i-map"/></svg><span></span><svg class="ic"><use href="#i-down"/></svg></button>
     <div class="tools">
       <div class="search"><svg class="ic"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Chercher un lieu" autocomplete="off" aria-label="Chercher un lieu"><div class="results" id="results"></div></div>
       <div class="sf" id="sf" role="group" aria-label="Filtrer par statut"></div>
@@ -1013,12 +1092,14 @@ dialog#bases > .help,dialog#route > .help{height:100%;max-height:none;box-sizing
       <button class="btn ibtn" id="routeBtn" title="Itinéraire : ordre des régions et nuits" aria-label="Itinéraire : ordre des régions et nuits"><svg class="ic"><use href="#i-route"/></svg></button>
       <button class="btn ibtn" id="basesBtn" title="Bases de séjour" aria-label="Bases de séjour"><svg class="ic"><use href="#i-home"/></svg><span class="bn" id="basesN" hidden></span></button>
       <button class="btn ibtn" id="toolsBtn" title="Recherche" aria-label="Recherche"><svg class="ic"><use href="#i-binoculars"/></svg></button>
+      <button class="btn ibtn" id="paramBtn" title="Paramètres du voyage" aria-label="Paramètres du voyage" hidden><svg class="ic"><use href="#i-gear"/></svg></button>
       <button class="btn ibtn" id="helpBtn" title="Aide" aria-label="Aide"><svg class="ic"><use href="#i-help"/></svg></button>
     </div>
   </header>
   <div id="map" role="region" aria-label="Carte"></div>
   <footer>
-    <span>Version 0.43.0 · 15 octobre 2026</span>
+    <span>Version 0.48.2 · 15 octobre 2026</span>
+    <span class="sum" id="sum">Chargement…</span>
     <span id="stamp"></span>
     <span>Trait plein : train · pointillé : avion · cercle avec auto : en auto</span>
     <a href="v0.2/" style="color:inherit">Ancienne version (3 scénarios)</a>
@@ -1258,10 +1339,42 @@ function buildModelBase(lieux, trajet, liens, votes, voyageurs, regions) {
 
 if (typeof module !== 'undefined') module.exports = { parseCSV, parseCoords, buildModel, km, norm, splitSources, splitTips };
 
-const BASE = new URLSearchParams(location.search).has('test')
-  ? 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTpnF_51j0bESbm2ECEcsihqbW-ts-AhCfdMhDnFYbXKIEw4Y-EUvaAK6faoLvQB4GrLba9fmdhgDhZ/pub'
-  : 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRc8gRtaQjVgveoRwE9VsKfz2v-PgorJTpPQTK2xEJf8-bBGtIBbeWJ1RNLJUKxvOn0LT2t2AfbwPhX/pub';
+// ===== CONNEXION : tout ce qui change d'une personne à l'autre =====
+// Pour une autre personne (son propre Google Sheet et son propre pont) : on change SEULEMENT ce bloc.
+const IS_TEST = new URLSearchParams(location.search).has('test');
+const CONN = IS_TEST ? {
+  sheet: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTpnF_51j0bESbm2ECEcsihqbW-ts-AhCfdMhDnFYbXKIEw4Y-EUvaAK6faoLvQB4GrLba9fmdhgDhZ/pub', // lien « Publier sur le Web » du Google Sheet
+  pont: 'https://script.google.com/macros/s/AKfycbxLHkVRk1uMNtw50GGyS_AGuVxwbnt79pB1z7fjtKGnL59S4uvGhGj8NVOuu59N4ro78A/exec', // lien /exec du pont Apps Script
+} : {
+  sheet: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRc8gRtaQjVgveoRwE9VsKfz2v-PgorJTpPQTK2xEJf8-bBGtIBbeWJ1RNLJUKxvOn0LT2t2AfbwPhX/pub',
+  pont: 'https://script.google.com/macros/s/AKfycbyCotxDUUTRLehfNSRBgFTfOD6vL8Al0S69w7j0mFk0k2JPUnExCZLYOlT1Nw4OucxcIw/exec',
+  // Le code d'accès n'est jamais écrit ici : il est demandé à l'écran et gardé sur l'appareil (clé KEYSTORE).
+};
+const BASE = CONN.sheet, BRIDGE = CONN.pont, KEYSTORE = 'cle2027';
 const GIDS = ['509099679', '305479065', '179035661', '566111621', '383224527', '473616955']; // Lieux, Trajet, Liens, Voyageurs, Votes, Régions (recognised by their headings; all but Lieux and Trajet are optional)
+// ===== VOYAGES : plusieurs voyages dans le même Google Sheet (colonne « ID voyage »). Le voyage ouvert est mémorisé par appareil. =====
+const VOY_KEY = 'voyage2027' + (IS_TEST ? 'test' : '');
+let TRIPS = [], DEFAUT = '', CUR = '', NOTRIPS = false; // NOTRIPS : le pont répond et la liste est vide (Sheet neuf)
+// storage keys of the first (default) trip stay as they were; other trips get their own
+const tk = (k) => k + (CUR && CUR !== DEFAUT ? '.' + CUR : '');
+const tripName = () => ((TRIPS.find((t) => t.id === CUR) || {}).nom) || '';
+async function loadTrips() {
+  let saved = ''; try { saved = localStorage.getItem(VOY_KEY) || ''; } catch {}
+  NOTRIPS = false;
+  try {
+    const r = await fetch(BRIDGE + '?action=voyages'); const j = await r.json();
+    if (j && j.ok) { TRIPS = j.voyages || []; DEFAUT = j.defaut || ''; NOTRIPS = Array.isArray(j.voyages) && !j.voyages.length; }
+  } catch {}
+  CUR = TRIPS.some((t) => t.id === saved) ? saved : (DEFAUT || (TRIPS[0] && TRIPS[0].id) || '');
+  const b = document.getElementById('tripBtn');
+  if (b) { b.hidden = !(TRIPS.length || NOTRIPS); const pb = document.getElementById('paramBtn'); if (pb) pb.hidden = !TRIPS.length; const n = tripName(); b.querySelector('span').textContent = n || (NOTRIPS ? 'Aucun voyage' : 'Voyages'); b.title = (n ? n + ' — ' : '') + 'changer ou créer un voyage'; }
+  document.title = (tripName() ? tripName() + ' · ' : '') + 'Mon’App Voyage';
+}
+// keep only the rows of the open trip (a row with no trip id belongs to the first trip; a sheet not yet migrated has no such column: all rows)
+function inTrip(rows) {
+  if (!CUR || !rows.length || !('ID voyage' in rows[0])) return rows;
+  return rows.filter((r) => { const v = norm(r['ID voyage'] || ''); return v === norm(CUR) || (!v && CUR === DEFAUT); });
+}
 const PALETTE = ['#1f5f99', '#b5541c', '#2e7d4f', '#7a4a9e', '#0f7f80', '#9b2335', '#8a6a12', '#3d5a80'];
 const GREY = '#8b918e';
 const $ = (id) => document.getElementById(id);
@@ -1297,11 +1410,11 @@ let layers = { route: L.layerGroup().addTo(map), hubs: L.layerGroup().addTo(map)
 let mapMode = (() => { try { return localStorage.getItem('mapmode2027') === 'trip' ? 'trip' : 'regions'; } catch { return 'regions'; } })();
 // ---- saved itineraries (tab Itinéraires): all are kept in the sheet; one is shown on the map, one is the chosen one ----
 let ITIN = { list: [], actif: '' }, itinOpen = false;
-const ITINVIEW_KEY = 'itinview2027' + (new URLSearchParams(location.search).has('test') ? 'test' : '');
+const ITINVIEW_KEY = 'itinview2027' + (IS_TEST ? 'test' : '');
 let itinView = ''; // the app always opens on the chosen itinerary (or the first one)
 const itinShown = () => ITIN.list.find((i) => i.nom === itinView) || ITIN.list.find((i) => i.nom === ITIN.actif) || ITIN.list[0] || null;
 async function loadItins() {
-  try { const r = await fetch(BRIDGE + '?action=itineraires'); const j = await r.json(); if (j && j.ok) ITIN = { list: j.itineraires || [], actif: j.actif || '', depart: String(j.depart || '').trim() }; } catch {}
+  try { const r = await fetch(BRIDGE + '?action=itineraires' + (CUR ? '&voyage=' + encodeURIComponent(CUR) : '')); const j = await r.json(); if (j && j.ok) ITIN = { list: j.itineraires || [], actif: j.actif || '', depart: String(j.depart || '').trim() }; } catch {}
   if (ITIN.depart) homeGeo(ITIN.depart).then((ll) => { if (ll) { HOME = { at: ll, name: ITIN.depart }; if (model && mapMode === 'trip') drawMap(); } });
 }
 // where we leave from (the trip's departure airport), found once on OpenStreetMap and kept on this device
@@ -1330,6 +1443,20 @@ function itinStats(it) {
   const back = rm ? parseFloat(rm[rm.length - 1].replace(',', '.')) : 0;
   return { air, ground, back, longest, longName, all: air + ground + back };
 }
+// how a flight is described by the AI: direct, with a connection (and where), or both possible
+function connDesc(t) {
+  t = String(t || ''); const n = norm(t); if (!n) return '';
+  const noConn = /sans (correspondance|escale)/.test(n);
+  const hasConn = !noConn && /(correspondance|escale|connexion)/.test(n);
+  if (hasConn && /vol direct/.test(n) && /(sinon|ou a defaut|si disponible)/.test(n)) return 'direct si possible';
+  if (hasConn) {
+    const m = t.match(/(?:correspondance|escale|connexion)s?\s+(?:à|a|au)\s+([^,;.:(→]+?)(?:\s*\(([A-Z]{3})\))?\s*(?=$|[,;.:→(]|\s+(?:puis|sous|sauf|avec|environ|pour|vers)\b)/i);
+    if (m && !/^l[’']étranger/i.test(m[1].trim())) { const city = m[1].trim().split('-')[0].trim(); return 'via ' + (m[2] ? city + ' ' + m[2] : m[1].trim()); }
+    return 'avec correspondance';
+  }
+  return noConn || /direct/.test(n) ? 'vol direct' : '';
+}
+const connTxt = (t, sep = ' · ') => { const d = connDesc(t); return d ? sep + d : ''; };
 const MODE_FR = { train: 'Train', bus: 'Autobus', avion: 'Avion', nuit: 'Train de nuit', auto: 'Auto', bateau: 'Bateau' };
 let tlSel = 0;
 const ringLayer = L.layerGroup().addTo(map); // a ring around the stop selected in the timeline
@@ -1346,6 +1473,7 @@ function itinDraw() {
   ringLayer.clearLayers();
   if (!box) return;
   if (!on) { box.innerHTML = ''; return; }
+  setTimeout(markCallouts, 0);
   const lines = view.lignes, st = itinStats(view);
   tlSel = Math.max(0, Math.min(tlSel, lines.length - 1));
   const colOf = (l) => { const g = tlGroup(l); return g ? colorOf(g) : GREY; };
@@ -1362,7 +1490,7 @@ function itinDraw() {
     <div class="itl-sum"><div class="itl-top"><div class="itl-big"><span class="itl-l">Transport total</span><span class="itl-v">≈ ${fmtH(st.all)}</span></div><span class="itl-l">${nightsTotal} nuits</span></div>
     <div class="itl-cells"><div><span class="itl-l">Vols</span><span class="itl-v">${fmtH(st.air)}</span></div><div><span class="itl-l">Sol</span><span class="itl-v">${fmtH(st.ground)}</span></div><div><span class="itl-l">Retour</span><span class="itl-v">${st.back ? fmtH(st.back) : '?'}</span></div><div><span class="itl-l">Plus long</span><span class="itl-v">${st.longest ? fmtH(st.longest) : '–'}</span>${st.longName ? `<small>${esc(st.longName)}</small>` : ''}</div></div></div>`;
   const first = lines[0], m0 = legMode(first.trajet || '');
-  h += `<div class="itl-row first"><div class="itl-sp"><div class="itl-dot ic">›</div></div>${det(`<b>Départ</b> · ${MODE_FR[m0] || 'Avion'}${first.heures ? ' ' + fmtH(+first.heures) : ''}`, first.trajet || '')}</div>`;
+  h += `<div class="itl-row first"><div class="itl-sp"><div class="itl-dot ic">›</div></div>${det(`<b>Départ</b> · ${MODE_FR[m0] || 'Avion'}${first.heures ? ' ' + fmtH(+first.heures) : ''}${connDesc(first.trajet) ? `<span class="itl-tag">${esc(connDesc(first.trajet))}</span>` : ''}`, first.trajet || '')}</div>`;
   let acc = 0;
   lines.forEach((l, i) => {
     const c = colOf(l), g = tlGroup(l), n = +l.nuits || 0;
@@ -1374,7 +1502,7 @@ function itinDraw() {
     acc += n;
     h += `<div class="itl-row" style="--c:${c}"><div class="itl-sp"><div class="itl-dot">${i + 1}</div></div><button class="itl-card${i === tlSel ? ' sel' : ''}" data-itl="${i}"><span class="r">${esc(g ? g.name : l.region)}</span><br><span class="n">${esc(l.base)}</span><br><span class="m">${n} nuit${n > 1 ? 's' : ''}${range ? ' (' + range + ')' : ''}</span></button></div>`;
   });
-  h += `<div class="itl-row last"><div class="itl-sp"><div class="itl-dot ic">‹</div></div>${det(`<b>Retour</b> · ${st.back ? fmtH(st.back) : 'durée ?'}`, view.retour || 'non précisé')}</div>
+  h += `<div class="itl-row last"><div class="itl-sp"><div class="itl-dot ic">‹</div></div>${det(`<b>Retour</b> · ${st.back ? fmtH(st.back) : 'durée ?'}${connDesc(view.retour) ? `<span class="itl-tag">${esc(connDesc(view.retour))}</span>` : ''}`, view.retour || 'non précisé')}</div>
     <p class="small itl-hint">Cliquez sur une étape (ou « Suivant ») pour voir sa région sur la carte. Cochez « Choisi » pour garder cet itinéraire pour le voyage : un seul à la fois, c’est lui qui servira pour le rapport et la logistique. Les heures sont des estimations de l’IA.</p><div class="itl-pad"></div></div>`;
   const keep = box.scrollTop; box.innerHTML = h; box.scrollTop = keep;
 }
@@ -1399,6 +1527,11 @@ function tlFromMap(baseName) {
   const idx = it.lignes.map((l, i) => (norm(l.base) === norm(baseName) ? i : -1)).filter((i) => i >= 0);
   if (!idx.length) return false;
   tlSelect(idx.find((i) => i > tlSel) ?? idx[0], true); return true;
+}
+// a renamed base or région is renamed in the saved itineraries kept in memory too (the sheet does the same on its side), so the route keeps its order
+function itinFollowRename(kind, from, to) {
+  if (!from || !to || norm(from) === norm(to)) return;
+  ITIN.list.forEach((it) => it.lignes.forEach((l) => { if (norm(l[kind]) === norm(from)) l[kind] = to; }));
 }
 async function itinPick(it) {
   if (!it) return;
@@ -1427,7 +1560,7 @@ async function itinClick(e) {
   const v = e.target.closest('[data-iv]');
   if (v) {
     const it = ITIN.list[+v.dataset.iv]; if (!it || !model || it.nom === itinView) return;
-    itinView = it.nom; tlSel = 0; try { localStorage.setItem(ITINVIEW_KEY, itinView); } catch {}
+    itinView = it.nom; tlSel = 0; try { localStorage.setItem(tk(ITINVIEW_KEY), itinView); } catch {}
     flySuppressed = true; model = buildModel(RAW.l, RAW.t, RAW.k, RAW.vo, RAW.vy, RAW.rg); render(); fitTripSoon();
   }
 }
@@ -1461,11 +1594,10 @@ async function getCSV(gid) {
 // The published Google Sheet takes about 5 minutes to show a change, so each change is also kept on this device
 // for 15 minutes and re-applied after every reading: the page shows it right away and it doesn't "come back".
 let RAW = null;
-const IS_TEST = new URLSearchParams(location.search).has('test');
 // the test page keeps its own memory of recent saves, wiped at each load: it then shows exactly what is in the test sheet
 const OPS_KEY = IS_TEST ? 'ops2027test' : 'ops2027', OPS_TTL = 15 * 60 * 1000;
-if (IS_TEST) { try { localStorage.removeItem(OPS_KEY); } catch {} }
-function loadOps() { try { return JSON.parse(localStorage.getItem(OPS_KEY) || '[]').filter((o) => Date.now() - o.at < OPS_TTL); } catch { return []; } }
+let opsWiped = false;
+function loadOps() { try { return JSON.parse(localStorage.getItem(tk(OPS_KEY)) || '[]').filter((o) => Date.now() - o.at < OPS_TTL); } catch { return []; } }
 function applyOp(R, o) {
   const same = (a, b) => norm(a) === norm(b), has = (list, n) => (list || []).some((x) => same(x, n));
   if (o.t === 'del') R.l = R.l.filter((r) => !has(o.names, r['Lieu']));
@@ -1517,19 +1649,27 @@ function applyOp(R, o) {
 // record a change; rebuild = redraw everything (needed when places or regions move)
 function pushOp(o, rebuild = true) {
   o.at = Date.now();
-  const ops = loadOps(); ops.push(o); try { localStorage.setItem(OPS_KEY, JSON.stringify(ops)); } catch {}
+  const ops = loadOps(); ops.push(o); try { localStorage.setItem(tk(OPS_KEY), JSON.stringify(ops)); } catch {}
   if (!RAW) return o;
   applyOp(RAW, o);
   if (rebuild) { model = buildModel(RAW.l, RAW.t, RAW.k, RAW.vo, RAW.vy, RAW.rg); render(); }
   return o;
 }
 // undo a change that could not be saved (it is dropped from this device, then the page is read again)
-function dropOp(at) { try { localStorage.setItem(OPS_KEY, JSON.stringify(loadOps().filter((o) => o.at !== at))); } catch {} }
+function dropOp(at) { try { localStorage.setItem(tk(OPS_KEY), JSON.stringify(loadOps().filter((o) => o.at !== at))); } catch {} }
 const placeIndex = (name) => model.places.findIndex((p) => norm(p.name) === norm(name));
 const hubByName = (name) => model.hubs.find((h) => norm(h.name) === norm(name)) || null;
+function showNoTrips() {
+  model = null; $('sum').textContent = 'Aucun voyage'; $('stamp').textContent = '';
+  $('panel').innerHTML = '<div class="msg"><h2>Bienvenue</h2><p>Il n’y a encore aucun voyage dans ce Google Sheet.</p><p><button class="btn primary" id="firstTrip">Créer votre premier voyage</button></p></div>';
+  $('firstTrip').addEventListener('click', openTrips);
+}
 async function load() {
   $('sum').textContent = 'Chargement…';
   try {
+    await loadTrips();
+    if (NOTRIPS) { showNoTrips(); return; }
+    if (IS_TEST && !opsWiped) { opsWiped = true; try { localStorage.removeItem(tk(OPS_KEY)); } catch {} }
     const itP = loadItins();
     const got = await Promise.allSettled(GIDS.map(getCSV));
     await itP;
@@ -1542,7 +1682,7 @@ async function load() {
     const vo = pick((h) => h.includes('Qui') && h.includes('Vote'));
     const vy = pick((h) => h.includes('Voyageur') || h.includes('Voyageurs'));
     const rg = pick((h) => h.includes('Région') && (h.includes('Résumé') || h.includes('Aperçu')) && !h.includes('Lieu'));
-    RAW = { l, t, k, vo, vy, rg };
+    RAW = { l: inTrip(l), t: inTrip(t), k: inTrip(k), vo: inTrip(vo), vy, rg: inTrip(rg) };
     loadOps().forEach((o) => applyOp(RAW, o));
     model = buildModel(RAW.l, RAW.t, RAW.k, RAW.vo, RAW.vy, RAW.rg);
     render();
@@ -1823,7 +1963,7 @@ function stubLabel(at, base, text, color, layer) {
 }
 function drawMap() {
   const m = model, trip = mapMode === 'trip';
-  Object.values(layers).forEach((g) => g.clearLayers()); markerOf.clear(); labelMarks = [];
+  Object.values(layers).forEach((g) => g.clearLayers()); markerOf.clear(); labelMarks = []; baseMarks = [];
   itinDraw();
   { const lg = document.querySelector('.lgtrip'); if (lg) lg.style.display = trip ? 'grid' : 'none'; }
   // travel lines (Itinéraire only); a leg touching a proposed base is drawn faded
@@ -1850,25 +1990,26 @@ function drawMap() {
       const out = Object.assign({}, LEGSTYLE.avion); delete out.label; out.opacity = .9;
       L.polyline([hs.first.at, hs.outEnd], out).bindTooltip(`Départ : ${HOME.name} → ${hs.first.name}`).addTo(layers.route);
       legArrow(hs.outEnd, hs.first.at, LEGSTYLE.avion.color, layers.route);
-      stubLabel(hs.outEnd, hs.first.at, '✈ ' + HOME.name + ' (départ)', LEGSTYLE.avion.color, layers.route);
+      stubLabel(hs.outEnd, hs.first.at, '✈ ' + HOME.name + ' (départ' + connTxt(hs.first.how) + ')', LEGSTYLE.avion.color, layers.route);
       L.polyline([hs.from.at, hs.retEnd], red).bindTooltip(`Retour : ${it && it.retour ? it.retour : hs.from.name + ' → ' + HOME.name}`).addTo(layers.route);
       legArrow(hs.from.at, hs.retEnd, red.color, layers.route);
-      stubLabel(hs.retEnd, hs.from.at, '✈ ' + HOME.name + ' (retour)', red.color, layers.route);
+      stubLabel(hs.retEnd, hs.from.at, '✈ ' + HOME.name + ' (retour' + connTxt(it && it.retour) + ')', red.color, layers.route);
     }
   }
   // bases: numbered in the itinerary, a house in the regions view; dashed = proposed
   for (const bs of m.bases) {
     const g = bs.group, prop = bs.statut !== 'retenu', col = colorOf(g), size = trip ? 34 : 28;
-    const html = trip ? `<div class="hubpin${prop ? ' prop' : ''}" style="width:${size}px;height:${size}px;background:${col}">${esc(bs.label)}</div>`
+    const html = trip ? `<div class="bwrap" style="width:${size}px;height:${size}px"><div class="hubpin${prop ? ' prop' : ''}" style="width:${size}px;height:${size}px;background:${col}">${esc(bs.label)}</div><span class="bname sm" style="border-left-color:${col};left:${size + 10}px">${esc(bs.name)}<small style="color:${col}">${esc(g.name)} · ${bs.nights.reduce((a, b) => a + b, 0)} nuit${bs.nights.reduce((a, b) => a + b, 0) > 1 ? 's' : ''}</small></span></div>`
       : `<div class="bwrap"><div class="basepin${prop ? ' prop' : ''}" style="border-color:${col};color:${col}"><svg class="ic"><use href="#i-home"/></svg></div><span class="bname" style="border-left-color:${col}">${esc(bs.name)}<small style="color:${col}">${esc(g.name)}</small></span></div>`;
-    L.marker(bs.at, { icon: L.divIcon({ className: '', html, iconSize: [size, size] }), zIndexOffset: 1000 })
+    const bmk = L.marker(bs.at, { icon: L.divIcon({ className: '', html, iconSize: [size, size] }), zIndexOffset: 1000 })
       .bindTooltip(`Base : ${bs.name} · ${g.name} · ${bs.nights.join(' + ')} n. · ${prop ? 'Proposée' : 'Retenue'}`, { direction: 'top', offset: [0, -16] })
       .on('click', () => { if (trip && tripPanelOn() && tlFromMap(bs.name)) return; openRegion(g); if (!isMobile()) fitGroup(g); }).addTo(layers.hubs);
+    if (trip) baseMarks.push({ bs, mk: bmk });
   }
   // région names, in the middle of their places (Régions view)
   if (!trip) for (const g of m.hubs) {
     const pts = g.places.map((p) => p.at); if (!pts.length && g.at) pts.push(g.at); if (!pts.length) continue;
-    const lm = L.marker(centroid(pts), { icon: L.divIcon({ className: '', html: `<div class="rlabel" style="color:${colorOf(g)}">${esc(g.name)}</div>`, iconSize: [0, 0] }), zIndexOffset: 500, keyboard: false })
+    const lm = L.marker(centroid(pts), { icon: L.divIcon({ className: '', html: `<div class="rlabel rcard" style="border-left-color:${colorOf(g)}">${esc(g.name)}<small style="color:${colorOf(g)}">${g.places.length} lieu${g.places.length > 1 ? 'x' : ''}</small></div>`, iconSize: [0, 0] }), zIndexOffset: 500, keyboard: false })
       .on('click', () => { openRegion(g); if (!isMobile()) fitGroup(g); }).addTo(g.bases.length ? layers.labels : layers.flabels);
     labelMarks.push({ mk: lm, c: centroid(pts), box: L.latLngBounds(pts).pad(0.5) });
   }
@@ -1889,17 +2030,28 @@ function drawMap() {
       .on('click', () => { if (tripPanelOn() && tlFromMap(p.near)) return; if (isMobile()) showCard(model.places.indexOf(p)); else highlight(p, false); });
     layers.pnames.addLayer(mk._lbl);
   }
-  syncZoom(); placeLabels();
+  syncZoom(); placeLabels(); markCallouts();
 }
 // a région's name stays on screen while any part of the région is in view (it slides along the edge)
-let labelMarks = [];
-function placeLabels() {
-  const vb = map.getBounds(), inner = vb.pad(-0.1);
-  for (const x of labelMarks) {
-    if (!vb.intersects(x.box)) { x.mk.setLatLng(x.c); continue; }
-    x.mk.setLatLng([Math.min(Math.max(x.c[0], inner.getSouth()), inner.getNorth()), Math.min(Math.max(x.c[1], inner.getWest()), inner.getEast())]);
+let labelMarks = [], baseMarks = [];
+// itinerary view: the selected stop gets the large card, the others a small one; a small card that would sit on another card or circle is hidden
+function markCallouts() {
+  if (!model || mapMode !== 'trip' || !baseMarks.length) return;
+  const it = itinShown(), sel = it && tripPanelOn() && it.lignes[tlSel] ? norm(it.lignes[tlSel].base) : '';
+  const els = baseMarks.map(({ bs, mk }) => { const root = mk.getElement(); return { bs, mk, root, co: root && root.querySelector('.bname'), pin: root && root.querySelector('.hubpin') }; }).filter((x) => x.co && x.pin);
+  els.forEach((x) => { const big = norm(x.bs.name) === sel; x.co.classList.toggle('big', big); x.co.classList.toggle('sm', !big); x.co.style.visibility = ''; x.mk.setZIndexOffset(big ? 3000 : 1000); });
+  const pins = els.map((x) => x.pin.getBoundingClientRect()), placed = [];
+  const hit = (a, b) => !(a.right + 4 < b.left || a.left - 4 > b.right || a.bottom + 2 < b.top || a.top - 2 > b.bottom);
+  const order = els.slice().sort((a, b) => (norm(b.bs.name) === sel) - (norm(a.bs.name) === sel));
+  for (const x of order) {
+    const r = x.co.getBoundingClientRect(), own = els.indexOf(x);
+    if (norm(x.bs.name) !== sel && (pins.some((pr, k) => k !== own && hit(r, pr)) || placed.some((pr) => hit(r, pr)))) x.co.style.visibility = 'hidden';
+    else placed.push(r);
   }
 }
+map.on('zoomend', markCallouts);
+// the région cards stay on their own point of the map (they no longer slide to stay in view)
+function placeLabels() { for (const x of labelMarks) x.mk.setLatLng(x.c); }
 map.on('move zoomend', placeLabels);
 // zoomed out: the région names win; zoomed in: the bases (houses) win
 const ZOOM_CUT = 9;
@@ -1930,6 +2082,7 @@ function render() {
   const keep = curG != null && groupOf(curG) && (curG !== 'o' || m.other.places.length) ? groupOf(curG) : groupsAll[0];
   selectRegion(keep, false);
   syncRegionArrows();
+  { const rc = $('rchips'); rc.addEventListener('scroll', syncRegionArrows); if (window.ResizeObserver) { if (window._rro) window._rro.disconnect(); window._rro = new ResizeObserver(syncRegionArrows); window._rro.observe(rc); } }
   toggleOther();
   applyFilter();
   fitAll();
@@ -2042,7 +2195,7 @@ function selectRegion(g, scroll = true) {
 function syncRegionArrows() {
   const box = $('rchips'); if (!box) return;
   const over = box.scrollWidth > box.clientWidth + 2;
-  document.querySelectorAll('.rnav').forEach((b) => { b.hidden = !over; });
+  document.querySelectorAll('.rnav').forEach((b) => { b.hidden = !over; b.disabled = over && (+b.dataset.rnav < 0 ? box.scrollLeft <= 1 : box.scrollLeft + box.clientWidth >= box.scrollWidth - 2); });
 }
 window.addEventListener('resize', syncRegionArrows);
 function selectRow(i) {
@@ -2058,10 +2211,10 @@ function showWindow(html, user) {
 }
 // remember what was open, so the next visit starts there (on this device)
 function rememberSel() {
-  try { localStorage.setItem('last2027', JSON.stringify({ g: curG, place: curPlace != null ? model.places[curPlace].name : '' })); } catch {}
+  try { localStorage.setItem(tk('last2027'), JSON.stringify({ g: curG, place: curPlace != null ? model.places[curPlace].name : '' })); } catch {}
 }
 function restoreSelection() {
-  let st = null; try { st = JSON.parse(localStorage.getItem('last2027') || 'null'); } catch {}
+  let st = null; try { st = JSON.parse(localStorage.getItem(tk('last2027')) || 'null'); } catch {}
   const p = st && st.place ? model.places.find((x) => norm(x.name) === norm(st.place)) : null;
   let g = p ? p.hub : (st && st.g != null && groupOf(st.g)) || null;
   let first = null;
@@ -2217,10 +2370,9 @@ $('panel').addEventListener('click', (e) => {
   }
 });
 // ---- Modifier une fiche : écrit dans le Google Sheet par le pont Apps Script ----
-const BRIDGE = new URLSearchParams(location.search).has('test') ? 'https://script.google.com/macros/s/AKfycbxLHkVRk1uMNtw50GGyS_AGuVxwbnt79pB1z7fjtKGnL59S4uvGhGj8NVOuu59N4ro78A/exec' : 'https://script.google.com/macros/s/AKfycbyCotxDUUTRLehfNSRBgFTfOD6vL8Al0S69w7j0mFk0k2JPUnExCZLYOlT1Nw4OucxcIw/exec';
-const KEYSTORE = 'cle2027';
 // ---- talking to the bridge: up to 2 automatic retries when Google's relay sends back an error page instead of the answer ----
 async function bridgeFetch(body, tries = 3) {
+  if (CUR && body.voyage === undefined) body = Object.assign({}, body, { voyage: CUR });
   let last = null;
   for (let k = 0; k < tries; k++) {
     if (k) await new Promise((r) => setTimeout(r, 1500 * k));
@@ -2432,6 +2584,7 @@ async function saveEditor() {
       return;
     }
     edBusy(false);
+    itinFollowRename('region', g.name, nom);
     pushOp({ t: 'rnreg', from: g.name, to: nom });
     g = hubByName(nom); name = nom;
     if (!g.region) { g.region = { raw: { 'Photo': '', 'Notes': '', 'Aperçu': '', 'Trucs et astuces': '', 'Pour en savoir plus': '' } }; applyRegionRaw(g.region); }
@@ -2568,6 +2721,7 @@ async function ptSave() {
   try {
     const j = await bridgePost({ action: 'changerPort', base: g.name, nom, coords, nuits, statut: statut !== wasStatut ? statut : '' }, $('ptKey'), $('ptKeyRow'));
     const region = g.group.name;
+    if (nom && nom !== g.name) itinFollowRename('base', g.name, nom);
     pushOp({ t: 'port', base: g.name, nom: nom !== g.name ? nom : '', coords, nuits, statut: statut !== wasStatut ? statut : '' });
     $('port').close();
     const h = hubByName(region); if (h) { openRegion(h); fitGroup(h); }
@@ -2584,11 +2738,11 @@ $('ptClose').addEventListener('click', () => $('port').close());
 // Une région est « à revoir » (sans appeler ChatGPT) quand : elle a des lieux mais pas de base ; des lieux sont à plus de RADIUS_KM de sa base ;
 // ou, après une révision, 3 lieux ou plus ont été ajoutés ou retirés. Garder la base actuelle efface l’alerte sur cet appareil.
 const BASEOK_KEY = 'baseok2027';
-function baseOkLoad() { try { return JSON.parse(localStorage.getItem(BASEOK_KEY) || '{}'); } catch { return {}; } }
+function baseOkLoad() { try { return JSON.parse(localStorage.getItem(tk(BASEOK_KEY)) || '{}'); } catch { return {}; } }
 const liveOf = (g) => g.places.filter((p) => p.st !== 'aside');
 const farOf = (g) => liveOf(g).filter((p) => p.far);
 const farSig = (far) => far.map((p) => norm(p.name)).sort().join('|');
-function baseOkSet(g) { const m = baseOkLoad(); m[norm(g.name)] = { sig: farSig(farOf(g)), n: liveOf(g).length }; try { localStorage.setItem(BASEOK_KEY, JSON.stringify(m)); } catch {} }
+function baseOkSet(g) { const m = baseOkLoad(); m[norm(g.name)] = { sig: farSig(farOf(g)), n: liveOf(g).length }; try { localStorage.setItem(tk(BASEOK_KEY), JSON.stringify(m)); } catch {} }
 function baseCheck(g) {
   if (!g || g.other) return { need: false };
   const live = liveOf(g);
@@ -2663,6 +2817,8 @@ Région ¦¦ Base ¦¦ Décision ¦¦ Nuits ¦¦ Pourquoi ¦¦ Lieux trop loin
 • Pourquoi : deux phrases au plus, en français : pourquoi cette base et quels trajets elle permet (par exemple « à 10 minutes de Seceda en télécabine »).
 • Lieux trop loin : les lieux de la liste à plus de 1 h 30 de cette base, séparés par des virgules, ou « aucun ».
 Une ligne par base : si une région a deux bases, deux lignes. Aucun saut de ligne dans une colonne.`;
+const DUREE_SENS = { total: 'au total (départ, retour et transferts compris)', surplace: 'sur place, sans compter les vols ni les transferts' };
+const dureeTxt = (v) => { const d = String((v && v.duree) || '').trim(); return d ? ', ' + d + ' jours' + (DUREE_SENS[v.duree_sens] ? ' ' + DUREE_SENS[v.duree_sens] : '') : ''; };
 function bsRequest(regs, v, tpl) {
   const desc = String(v.description || '').replace(/\s+/g, ' ').trim(); // the whole description: nothing is cut off
   const per0 = String(v.periode || ($('tlvPeriode') && $('tlvPeriode').value) || '').trim(), per = per0 ? tlPeriodeText(per0) : 'période non précisée (suppose la fin de l’été et dis-le dans « Pourquoi »)';
@@ -2671,7 +2827,7 @@ function bsRequest(regs, v, tpl) {
     const places = liveOf(h).map((p) => p.name + (p.dist != null ? ` (à environ ${p.dist} km à vol d’oiseau de la base actuelle)` : '')).join(' ; ');
     return `RÉGION : ${h.name}\nBase actuelle : ${base}\nLieux à visiter dans cette région (${liveOf(h).length}) : ${places}`;
   }).join('\n\n');
-  return fillTpl(tpl || BS_TPL, { VOYAGE: per + (v.duree ? ', ' + v.duree + ' jours' : '') + (v.aeroport ? ', départ de ' + v.aeroport : ''), DESCRIPTION: desc ? '\nNOTRE DESCRIPTION DU VOYAGE (nos goûts et notre façon de voyager) : « ' + desc + ' »' : '', REGIONS: blocks });
+  return fillTpl(tpl || BS_TPL, { VOYAGE: per + dureeTxt(v) + (v.aeroport ? ', départ de ' + v.aeroport : ''), DESCRIPTION: desc ? '\nNOTRE DESCRIPTION DU VOYAGE (nos goûts et notre façon de voyager) : « ' + desc + ' »' : '', REGIONS: blocks });
 }
 async function bsCopyGo() {
   const names = [...document.querySelectorAll('#bsList [data-bsr]:checked')].map((x) => x.dataset.bsr);
@@ -2680,7 +2836,7 @@ async function bsCopyGo() {
   $('bsMsgA').className = 'small';
   // the saved trip first, then what the « Nouveau voyage » form shows (if it was opened), so no date, duration or description is missed
   const f = (id) => String(($(id) && $(id).value) || '').trim(), sv = bsV || {};
-  const v = { periode: String(sv.periode || '').trim() || f('tlvPeriode'), duree: String(sv.duree || '').trim() || f('tlvDuree'), aeroport: String(sv.aeroport || '').trim() || f('tlvAeroport'), description: String(sv.description || '').trim() || f('tlvDesc') };
+  const v = { periode: String(sv.periode || '').trim() || f('tlvPeriode'), duree: String(sv.duree || '').trim() || f('tlvDuree'), duree_sens: String(sv.duree_sens || '').trim(), aeroport: String(sv.aeroport || '').trim() || f('tlvAeroport'), description: String(sv.description || '').trim() || f('tlvDesc') };
   const PR = await getPrompts().catch(() => null); // the Sheet's version of the request (column D), if there is one
   const t = bsRequest(names.map(hubByName).filter(Boolean), v, PR && PR.bases);
   if (!(await copyPrompt(t, 'bsMsgA', 'Demande copiée. Collez-la dans ChatGPT (Ctrl+V), puis revenez coller sa réponse en B.'))) return;
@@ -2748,6 +2904,7 @@ async function bsSave() {
       if (it.kind === 'changer') {
         const b = it.g.bases[0];
         await bridgePost({ action: 'changerPort', base: b.name, nom: it.nom, coords, nuits: nights, statut: '' }, $('bsKey'), $('bsKeyRow'));
+        itinFollowRename('base', b.name, it.nom);
         pushOp({ t: 'port', base: b.name, nom: it.nom, coords, nuits: nights, statut: '' }, false);
         await bridgePost({ action: 'ajouterBase', nom: it.nom, region, coords, nuits: nights, raison: it.why }, $('bsKey'), $('bsKeyRow'));
         pushOp({ t: 'addbase', nom: it.nom, region, coords, nuits: nights, raison: it.why }, false);
@@ -2808,10 +2965,10 @@ async function rtNotesSave() {
   try { const j = await bridgeFetch({ cle, action: 'enregistrerVoyage', champs: { contraintes_itineraire: txt } }); if (j && j.ok) { rtVoy = Object.assign(rtVoy || {}, { contraintes_itineraire: txt }); } } catch {}
 }
 function rtKeepSave() {
-  try { localStorage.setItem(ROUTEKEPT_KEY, JSON.stringify(rtV.map((v) => ({ label: v.label, sel: !!v.sel, back: v.back || '', lines: v.lines.map((l) => ({ ord: l.ord, region: l.b.group.name, base: l.b.name, nights: l.nights, how: l.how, hours: l.hours, why: l.why })) })))); } catch {}
+  try { localStorage.setItem(tk(ROUTEKEPT_KEY), JSON.stringify(rtV.map((v) => ({ label: v.label, sel: !!v.sel, back: v.back || '', lines: v.lines.map((l) => ({ ord: l.ord, region: l.b.group.name, base: l.b.name, nights: l.nights, how: l.how, hours: l.hours, why: l.why })) })))); } catch {}
 }
 function rtKeptLoad() {
-  let arr = null; try { arr = JSON.parse(localStorage.getItem(ROUTEKEPT_KEY) || 'null'); } catch {}
+  let arr = null; try { arr = JSON.parse(localStorage.getItem(tk(ROUTEKEPT_KEY)) || 'null'); } catch {}
   if (!Array.isArray(arr) || !arr.length) return false;
   rtBad = []; rtDup = [];
   rtV = arr.map((v) => {
@@ -2885,7 +3042,7 @@ function rtRequest(v, target, tpl) {
   const noBase = model.hubs.filter((h) => !h.bases.length && h.places.some((p) => p.st !== 'aside')).map((h) => h.name);
   if (noBase.length) lines.push(`Régions SANS base pour l’instant (ne les place pas et n’invente aucune base pour elles) : ${noBase.join(', ')}`);
   const notes = $('rtNotes').value.trim();
-  return fillTpl(tpl || RT_TPL, { VOYAGE: per + (Number.isFinite(days) ? ', ' + days + ' jours au total' : '') + (air ? ', départ de ' + air : ''), DESCRIPTION: desc ? '\nNOTRE DESCRIPTION DU VOYAGE (nos goûts et notre façon de voyager) : « ' + desc + ' »' : '', BASES: lines.join('\n'), TARGET: String(target), JOURS: Number.isFinite(days) ? ' (' + days + ' jours de voyage : le jour de départ et le jour du retour ne comptent pas comme nuits sur place)' : '', AIR: air || 'chez nous', LONG_H: String(RT_LONG_H), CONTRAINTES: notes ? '\nMES CONTRAINTES (elles passent avant les règles) : ' + notes.replace(/\s+/g, ' ') + '\n' : '' });
+  return fillTpl(tpl || RT_TPL, { VOYAGE: per + (DUREE_SENS[v.duree_sens] ? dureeTxt(v) : Number.isFinite(days) ? ', ' + days + ' jours au total' : '') + (air ? ', départ de ' + air : ''), DESCRIPTION: desc ? '\nNOTRE DESCRIPTION DU VOYAGE (nos goûts et notre façon de voyager) : « ' + desc + ' »' : '', BASES: lines.join('\n'), TARGET: String(target), JOURS: Number.isFinite(days) ? (v.duree_sens === 'surplace' ? ' (' + days + ' jours sur place, vols et transferts non compris)' : ' (' + days + ' jours de voyage : le jour de départ et le jour du retour ne comptent pas comme nuits sur place)') : '', AIR: air || 'chez nous', LONG_H: String(RT_LONG_H), CONTRAINTES: notes ? '\nMES CONTRAINTES (elles passent avant les règles) : ' + notes.replace(/\s+/g, ' ') + '\n' : '' });
 }
 async function rtCopyGo() {
   if (!model.bases.length) { $('rtMsgA').className = 'small err'; $('rtMsgA').textContent = 'Pas encore de base : choisissez d’abord les bases (bouton maison).'; return; }
@@ -2894,7 +3051,7 @@ async function rtCopyGo() {
   $('rtMsgA').className = 'small';
   const sv = rtVoy || {};
   const f = (id) => String(($(id) && $(id).value) || '').trim();
-  const v = { periode: String(sv.periode || '').trim() || f('tlvPeriode'), duree: String(sv.duree || '').trim() || f('tlvDuree'), aeroport: String(sv.aeroport || '').trim() || f('tlvAeroport'), aeroport_repli: String(sv.aeroport_repli || '').trim() || f('tlvRepli'), description: String(sv.description || '').trim() || f('tlvDesc') };
+  const v = { periode: String(sv.periode || '').trim() || f('tlvPeriode'), duree: String(sv.duree || '').trim() || f('tlvDuree'), duree_sens: String(sv.duree_sens || '').trim(), aeroport: String(sv.aeroport || '').trim() || f('tlvAeroport'), aeroport_repli: String(sv.aeroport_repli || '').trim() || f('tlvRepli'), description: String(sv.description || '').trim() || f('tlvDesc') };
   rtNotesSave();
   const PR = await getPrompts().catch(() => null); // the Sheet's version of the request (column E), if there is one
   if (!(await copyPrompt(rtRequest(v, rtTarget(), PR && PR.route), 'rtMsgA', 'Demande copiée. Collez-la dans ChatGPT (Ctrl+V), puis revenez coller sa réponse en B.'))) return;
@@ -2963,7 +3120,7 @@ async function rtSave() {
     try { // every version is kept in the sheet (tab Itinéraires), the chosen one is the active one
       const itineraires = rtV.map((x) => ({ nom: x.label, retour: x.back || '', lignes: x.lines.map((l) => ({ region: l.b.group.name, base: l.b.name, nuits: l.nights, trajet: l.how, heures: l.hours, pourquoi: l.why })) }));
       await bridgePost({ action: 'enregistrerItineraires', itineraires, actif: v.label }, $('rtKey'), $('rtKeyRow'));
-      ITIN = { list: itineraires.map((i) => ({ nom: i.nom, retour: i.retour, lignes: i.lignes })), actif: v.label }; itinView = v.label; try { localStorage.setItem(ITINVIEW_KEY, itinView); } catch {}
+      ITIN = { list: itineraires.map((i) => ({ nom: i.nom, retour: i.retour, lignes: i.lignes })), actif: v.label }; itinView = v.label; try { localStorage.setItem(tk(ITINVIEW_KEY), itinView); } catch {}
     } catch (e2) { itinMsg = ' Les versions n’ont pas été gardées dans le Google Sheet : ' + e2.message; }
     model = buildModel(RAW.l, RAW.t, RAW.k, RAW.vo, RAW.vy, RAW.rg);
     render();
@@ -3488,7 +3645,7 @@ async function tlSave() {
 // where the directions start from: the region's own base
 const baseOfRegion = (name) => { const g = name && hubByName(name); return g && g.bases[0] ? g.bases[0].name : NOT_DECIDED; };
 // ---------- Describe trip ----------
-const VOY = { periode: 'tlvPeriode', duree: 'tlvDuree', aeroport: 'tlvAeroport', aeroport_repli: 'tlvRepli', description: 'tlvDesc' };
+const VOY = { periode: 'tlvPeriode', duree: 'tlvDuree', aeroport: 'tlvAeroport', aeroport_repli: 'tlvRepli', description: 'tlvDesc' }; // (duree_sens se règle dans Paramètres du voyage)
 async function tlVoyageLoad() {
   const msg = $('tlvMsg'), cle = tlKey();
   if (!cle) return tlNeedKey(msg);
@@ -3692,7 +3849,7 @@ async function tlDiscoverCopy(update, mode) {
     const fill = (t, k, val) => t.split('{' + k + '}').join(val);
     let t = P.discover;
     t = fill(t, 'PERIODE', tlPeriodeText(v.periode));
-    t = fill(t, 'DUREE', (v.duree || '').trim() ? ', ' + v.duree.trim() + ' jours' : '');
+    t = fill(t, 'DUREE', dureeTxt(v));
     t = fill(t, 'AEROPORT', (v.aeroport || '').trim() + ((v.aeroport_repli || '').trim() ? ', ou à défaut ' + v.aeroport_repli.trim() : ''));
     const isReg = update === 'reg', regName = isReg ? $('tlRegName').value.trim() : '';
     if (isReg && !regName) throw new Error('indiquez d’abord le nom de la région (étape 1)');
@@ -4338,6 +4495,156 @@ $('q').addEventListener('keydown', (e) => {
   else if (e.key === 'Escape') { $('q').value = ''; showResults(); }
 });
 $('helpBtn').addEventListener('click', () => $('help').showModal());
+// ---- Mes voyages : changer de voyage ou en créer un ----
+function setTrip(id) { try { localStorage.setItem(VOY_KEY, id); } catch {} location.reload(); }
+let trMode = null; // { kind: 'new' } | { kind: 'copy', id, nom } | { kind: 'del', id, nom }
+const trMsg = (t, bad) => { $('trMsg').textContent = t; $('trMsg').className = 'small' + (bad ? ' bad' : ''); };
+function trPanel(mode) {
+  trMode = mode; trMsg('');
+  $('trNew').hidden = !(mode && mode.kind !== 'del'); $('trDel').hidden = !(mode && mode.kind === 'del');
+  $('trAdd').hidden = !!mode || !TRIPS.length;
+  let k = ''; try { k = localStorage.getItem(KEYSTORE) || ''; } catch {}
+  $('trKey').value = k; $('trKeyRow').hidden = !mode || !!k;
+  if (!mode) return;
+  if (mode.kind === 'del') {
+    $('trDelTxt').textContent = `Supprimer « ${mode.nom} » efface tous ses lieux, régions, bases, liens, votes et itinéraires. Le Google Sheet garde un historique des versions, mais l’app ne peut pas annuler.`;
+    $('trConf').value = ''; $('trDelOk').disabled = false; $('trConf').focus();
+  } else {
+    $('trNewTitle').textContent = mode.kind === 'copy' ? `Copier « ${mode.nom} » : nom de la copie` : (mode.first ? 'Nom de votre premier voyage' : 'Nom du nouveau voyage');
+    $('trCreate').textContent = mode.kind === 'copy' ? 'Créer la copie' : 'Créer ce voyage';
+    $('trName').value = mode.kind === 'copy' ? mode.nom + ' (copie)' : ''; $('trCreate').disabled = false; $('trName').focus(); $('trName').select();
+  }
+}
+function openTrips() {
+  $('trList').innerHTML = TRIPS.map((t) => `<div class="trrow"><button class="btn main${t.id === CUR ? ' on' : ''}" data-id="${esc(t.id)}"><span>${esc(t.nom)}</span><small>${t.id === CUR ? 'ouvert' : esc(t.cree || '')}</small></button>`
+    + `<button class="btn ibtn" data-copy="${esc(t.id)}" title="Copier ce voyage" aria-label="Copier ${esc(t.nom)}"><svg class="ic"><use href="#i-copy"/></svg></button>`
+    + `<button class="btn ibtn" data-del="${esc(t.id)}" title="Supprimer ce voyage" aria-label="Supprimer ${esc(t.nom)}"><svg class="ic"><use href="#i-trash"/></svg></button>`
+    + '</div>').join('')
+    + '<button class="btn new" id="trAdd"><svg class="ic"><use href="#i-plus"/></svg>Créer un nouveau voyage</button>';
+  const byId = (id) => TRIPS.find((t) => t.id === id);
+  $('trList').querySelectorAll('button[data-id]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.id === CUR) $('trips').close(); else setTrip(b.dataset.id); }));
+  $('trList').querySelectorAll('button[data-copy]').forEach((b) => b.addEventListener('click', () => trPanel({ kind: 'copy', id: b.dataset.copy, nom: byId(b.dataset.copy).nom })));
+  $('trList').querySelectorAll('button[data-del]').forEach((b) => b.addEventListener('click', () => trPanel({ kind: 'del', id: b.dataset.del, nom: byId(b.dataset.del).nom })));
+  $('trAdd').addEventListener('click', () => trPanel({ kind: 'new' }));
+  if (!TRIPS.length) { $('trAdd').hidden = true; trPanel({ kind: 'new', first: true }); } else trPanel(null);
+  $('trips').showModal();
+}
+async function trCall(body, btn, fail) {
+  const cle = $('trKey').value.trim();
+  if (!cle) { $('trKeyRow').hidden = false; trMsg('Entrer le code d’accès.', true); $('trKey').focus(); return null; }
+  btn.disabled = true; trMsg('En cours…');
+  try {
+    const j = await bridgeFetch(Object.assign({ cle }, body));
+    if (!j.ok) { if (/code/i.test(j.erreur || '')) { try { localStorage.removeItem(KEYSTORE); } catch {} $('trKeyRow').hidden = false; } throw new Error(j.erreur || 'Erreur'); }
+    try { localStorage.setItem(KEYSTORE, cle); } catch {}
+    return j;
+  } catch (e) { trMsg(fail + ' : ' + e.message, true); btn.disabled = false; return null; }
+}
+async function createTrip() {
+  if (!trMode || trMode.kind === 'del') return;
+  const nom = $('trName').value.trim();
+  if (!nom) { trMsg('Écrire un nom pour le voyage.', true); $('trName').focus(); return; }
+  const body = trMode.kind === 'copy' ? { action: 'copierVoyage', source: trMode.id, nom } : { action: 'creerVoyage', nom };
+  const j = await trCall(body, $('trCreate'), trMode.kind === 'copy' ? 'Pas copié' : 'Pas créé');
+  if (j) setTrip(j.id);
+}
+async function deleteTrip() {
+  if (!trMode || trMode.kind !== 'del') return;
+  const typed = $('trConf').value.trim();
+  if (!typed) { trMsg('Taper le nom du voyage pour confirmer.', true); $('trConf').focus(); return; }
+  const j = await trCall({ action: 'supprimerVoyage', id: trMode.id, confirmer: typed, voyage: DEFAUT || undefined }, $('trDelOk'), 'Pas supprimé');
+  if (!j) return;
+  if (trMode.id === CUR) { try { localStorage.removeItem(VOY_KEY); } catch {} }
+  location.reload();
+}
+$('tripBtn').addEventListener('click', openTrips);
+// ---- Paramètres du voyage : nom, dates, durée, aéroports et description, modifiables en tout temps ----
+const PS = { loaded: false, snap: '' };
+const psState = () => ['psNom', 'psDate', 'psDuree', 'psSens', 'psAero', 'psRepli', 'psDesc'].map((id) => $(id).value).join('\u0001');
+const psMsg = (t, bad) => { $('psMsg').textContent = t; $('psMsg').className = 'small' + (bad ? ' bad' : ''); };
+// aéroports du Canada (liste courte) ; « Autre » pour les autres. La ville choisie est mémorisée sur l'appareil pour les prochains voyages.
+const AIRPORTS = [['Ottawa', 'YOW'], ['Montréal', 'YUL'], ['Québec', 'YQB'], ['Toronto', 'YYZ'], ['Halifax', 'YHZ'], ['Winnipeg', 'YWG'], ['Calgary', 'YYC'], ['Edmonton', 'YEG'], ['Vancouver', 'YVR'], ['Victoria', 'YYJ'], ['Saskatoon', 'YXE'], ['Regina', 'YQR'], ['Moncton', 'YQM'], ['St. John’s', 'YYT']];
+const AIR_KEY = 'aeroports2027';
+function psAirInit(selId, none) {
+  $(selId).innerHTML = `<option value="">${none}</option>` + AIRPORTS.map(([c, k]) => `<option value="${esc(c)}">${esc(c)} (${k})</option>`).join('') + '<option value="__other">Autre aéroport…</option>';
+}
+function psAirSet(selId, inId, val) {
+  val = String(val || '').trim();
+  const hit = AIRPORTS.find(([c]) => tlvUn(c) === tlvUn(val));
+  $(selId).value = !val ? '' : hit ? hit[0] : '__other';
+  $(inId).value = val ? (hit ? hit[0] : val) : ''; $(inId).hidden = $(selId).value !== '__other';
+}
+function psAirChange(selId, inId) {
+  const v = $(selId).value;
+  if (v === '__other') { $(inId).value = ''; $(inId).hidden = false; $(inId).focus(); } else { $(inId).value = v; $(inId).hidden = true; }
+}
+psAirInit('psAeroSel', '— Choisir un aéroport —'); psAirInit('psRepliSel', 'Aucun aéroport de repli');
+$('psAeroSel').addEventListener('change', () => psAirChange('psAeroSel', 'psAero'));
+$('psRepliSel').addEventListener('change', () => psAirChange('psRepliSel', 'psRepli'));
+async function psLoad() {
+  const cle = $('psKey').value.trim();
+  if (!cle) { $('psKeyRow').hidden = false; psMsg('Entrer le code d’accès pour charger les réglages.', true); return; }
+  psMsg('Chargement…');
+  try {
+    const j = await bridgeFetch({ cle, action: 'lireVoyage' });
+    if (!j.ok) { if (/code/i.test(j.erreur || '')) { try { localStorage.removeItem(KEYSTORE); } catch {} $('psKeyRow').hidden = false; } throw new Error(j.erreur || 'Erreur'); }
+    try { localStorage.setItem(KEYSTORE, cle); } catch {}
+    const v = j.voyage || {};
+    $('psNom').value = j.nom || v.nom || tripName(); $('psDuree').value = v.duree || ''; $('psSens').value = DUREE_SENS[v.duree_sens] ? v.duree_sens : '';
+    let mem = {}; try { mem = JSON.parse(localStorage.getItem(AIR_KEY) || '{}'); } catch {}
+    psAirSet('psAeroSel', 'psAero', v.aeroport || mem.dep || ''); psAirSet('psRepliSel', 'psRepli', v.aeroport_repli || (v.aeroport ? '' : mem.alt) || ''); $('psDesc').value = v.description || '';
+    PS.per = v.periode || ''; $('psDate').value = tlvParseDate(PS.per) || '';
+    $('psPerShow').textContent = (!$('psDate').value && PS.per.trim()) ? 'Enregistré : ' + PS.per + ' (choisissez une date pour préciser)' : '';
+    PS.loaded = true; PS.snap = psState(); psMsg('');
+  } catch (e) { PS.loaded = false; psMsg('Chargement impossible : ' + e.message, true); }
+}
+function openParams() {
+  PS.loaded = false; $('psTripName').textContent = tripName() || 'ce voyage'; psMsg('');
+  ['psNom', 'psDate', 'psDuree', 'psAero', 'psRepli', 'psDesc'].forEach((id) => { $(id).value = ''; }); $('psSens').value = ''; $('psAeroSel').value = ''; $('psRepliSel').value = ''; $('psAero').hidden = true; $('psRepli').hidden = true; $('psPerShow').textContent = '';
+  $('psNights').textContent = model && model.totalNights ? `Itinéraire actuel : ${model.totalNights} nuits (calculé à partir des bases).` : '';
+  let k = ''; try { k = localStorage.getItem(KEYSTORE) || ''; } catch {}
+  $('psKey').value = k; $('psKeyRow').hidden = !!k;
+  $('params').showModal();
+  if (k) psLoad(); else { $('psKeyRow').hidden = false; psMsg('Entrer le code d’accès pour charger les réglages.'); }
+}
+async function psSave() {
+  const cle = $('psKey').value.trim();
+  if (!PS.loaded) { psMsg('Les réglages ne sont pas chargés : rien n’a été enregistré (cela protège le texte). Entrez le code d’accès.', true); $('psKeyRow').hidden = false; return; }
+  const nom = $('psNom').value.trim(); if (!nom) { psMsg('Le voyage doit avoir un nom.', true); $('psNom').focus(); return; }
+  if (!cle) { $('psKeyRow').hidden = false; psMsg('Entrer le code d’accès.', true); return; }
+  const d = $('psDate').value, m = d.match(/^(\d{4})-(\d\d)-(\d\d)$/);
+  const periode = m ? (+m[3]) + (m[3] === '01' ? 'er' : '') + ' ' + TLV_MOIS[+m[2] - 1] + ' ' + m[1] : (d ? '' : String(PS.per || '').trim());
+  const champs = { nom, periode, duree: $('psDuree').value.trim(), duree_sens: $('psSens').value, aeroport: $('psAero').value.trim(), aeroport_repli: $('psRepli').value.trim(), description: $('psDesc').value.trim() };
+  const changed = psState() !== PS.snap;
+  ['psSave', 'psSave2'].forEach((id) => { $(id).disabled = true; }); psMsg('Enregistrement…');
+  try {
+    const j = await bridgeFetch({ cle, action: 'enregistrerVoyage', champs });
+    if (!j.ok) { if (/code/i.test(j.erreur || '')) { try { localStorage.removeItem(KEYSTORE); } catch {} $('psKeyRow').hidden = false; } throw new Error(j.erreur || 'Erreur'); }
+    try { localStorage.setItem(KEYSTORE, cle); } catch {}
+    const t = TRIPS.find((x) => x.id === CUR); if (t) t.nom = nom;
+    document.querySelector('#tripBtn span').textContent = nom; $('tripBtn').title = nom + ' — changer ou créer un voyage'; document.title = nom + ' · Mon’App Voyage';
+    try { localStorage.setItem(AIR_KEY, JSON.stringify({ dep: champs.aeroport, alt: champs.aeroport_repli })); } catch {}
+    $('psTripName').textContent = nom; PS.snap = psState();
+    try { tl.voyageLoaded = false; tl.hasTrip = !!champs.description; tlGate(); } catch {}
+    try { bsV = null; rtVoy = null; } catch {}
+    psMsg(changed && model && model.bases && model.bases.length ? 'Enregistré. Les bases et l’itinéraire déjà enregistrés ne changent pas : pour tenir compte de ces changements, refaites le calcul des bases (maison) et de l’itinéraire.' : 'Enregistré.');
+  } catch (e) { psMsg('Pas enregistré : ' + e.message, true); }
+  finally { ['psSave', 'psSave2'].forEach((id) => { $(id).disabled = false; }); }
+}
+$('paramBtn').addEventListener('click', openParams);
+$('psSave').addEventListener('click', psSave); $('psSave2').addEventListener('click', psSave);
+$('psClose').addEventListener('click', () => $('params').close()); $('psCancel').addEventListener('click', () => $('params').close());
+$('psKey').addEventListener('change', () => { if (!PS.loaded) psLoad(); });
+$('psDate').addEventListener('change', () => { $('psPerShow').textContent = ''; });
+
+$('trCreate').addEventListener('click', createTrip);
+$('trDelOk').addEventListener('click', deleteTrip);
+$('trName').addEventListener('keydown', (e) => { if (e.key === 'Enter') createTrip(); });
+$('trConf').addEventListener('keydown', (e) => { if (e.key === 'Enter') deleteTrip(); });
+$('trCancel').addEventListener('click', () => trPanel(null));
+$('trDelCancel').addEventListener('click', () => trPanel(null));
+$('trClose').addEventListener('click', () => $('trips').close());
+$('trips').addEventListener('click', (e) => { if (e.target === $('trips')) $('trips').close(); });
 $('helpClose').addEventListener('click', () => $('help').close());
 $('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help').close(); });
 $('reload').addEventListener('click', load);
