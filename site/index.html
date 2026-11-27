@@ -1018,7 +1018,7 @@ dialog#bases > .help,dialog#route > .help{height:100%;max-height:none;box-sizing
           <span class="rep" id="tlvRepliRow" hidden><span class="small">Aéroport de repli</span><input id="tlvRepli" placeholder="Ex. Montréal"><button type="button" class="btn ibtn" id="tlvRepliX" aria-label="Retirer le repli">✕</button></span></div>
         <div class="edf"><div class="deschead"><label for="tlvFacon" class="lbl"><b>Notre façon de voyager</b></label><button type="button" class="linkb" id="tlHelpBtn"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg> Aide</button></div><textarea id="tlvFacon" rows="4" placeholder="Nos goûts, nos préférences d’hébergement, notre rythme… Nous aimons… Nous préférons…"></textarea></div>
         <div class="edf"><label for="tlvSouhaits" class="lbl"><b>Régions et lieux souhaités</b></label><textarea id="tlvSouhaits" rows="4" placeholder="Une ligne par région, puis ses lieux. Ex. Rome : le Colisée, le Forum romain."></textarea></div>
-        <div class="small">Vos goûts et votre façon de voyager, puis une ligne par région avec ses lieux (voir « Aide »). Les modes de transport se règlent dans Paramètres du voyage (la roue dentée). Le trajet, les bases et les nuits viennent plus tard.</div>
+        <div class="small">Vos goûts et votre façon de voyager, puis une ligne par région avec ses lieux (voir « Aide »). Dites vos préférences de transport (train, voiture, bateau…) dans « Notre façon de voyager ». Le trajet, les bases et les nuits viennent plus tard.</div>
         <div><button class="btn primary" id="tlvSave">Enregistrer et continuer</button><div id="tlvMsg" class="small" role="status"></div></div>
       </div>
         <div id="tlvRegBox" hidden>
@@ -1034,7 +1034,7 @@ dialog#bases > .help,dialog#route > .help{height:100%;max-height:none;box-sizing
         <div class="tlbtns"><button class="btn primary" id="tlDiscNew">Copier la demande</button><button class="btn primary" id="tlDiscAdd">Copier la demande</button><button class="btn primary" id="tlDiscReg">Copier la demande</button></div>
         <div class="small" id="tlMsgD" role="status"></div></div></section>
      <section class="stp" data-s="3"><div class="sthead"><span class="nm">3</span><b>Faire la recherche dans ChatGPT</b><span class="sum"></span></div>
-      <div class="stbody"><p class="small" style="margin:0">La demande est copiée et ChatGPT s’est ouvert dans un nouvel onglet. Collez-la (Ctrl+V) et laissez-le répondre (mémoire désactivée ; il doit pouvoir chercher sur le web). Quand il a terminé, revenez ici.</p>
+      <div class="stbody"><p class="small" style="margin:0">La demande est copiée ; ChatGPT est ouvert dans son onglet (le même à chaque fois). Collez-la (Ctrl+V) et laissez-le répondre (mémoire désactivée ; il doit pouvoir chercher sur le web). Quand il a terminé, revenez ici.</p>
         <div class="tlbtns"><button class="btn primary" data-next>J’ai la réponse de ChatGPT →</button></div></div></section>
      <section class="stp" data-s="4"><div class="sthead"><span class="nm">4</span><b>Coller la réponse et enregistrer</b></div>
       <div class="stbody s4"><label class="edf s4l"><span class="small">Collez ici toute la réponse de ChatGPT. ChatGPT donne parfois deux blocs : collez-les les deux, l’un à la suite de l’autre, dans cette même case. L’aperçu s’affiche juste en dessous.</span><textarea id="tlPaste3" rows="6"></textarea></label>
@@ -1124,7 +1124,7 @@ dialog#bases > .help,dialog#route > .help{height:100%;max-height:none;box-sizing
   </header>
   <div id="map" role="region" aria-label="Carte"></div>
   <footer>
-    <span>Version 0.50.9 · 16 octobre 2026</span>
+    <span>Version 0.51.6 · 26 novembre 2026</span>
     <span class="sum" id="sum">Chargement…</span>
     <span id="stamp"></span>
   </footer>
@@ -1374,7 +1374,7 @@ const CONN = IS_TEST ? {
   pont: 'https://script.google.com/macros/s/AKfycbyCotxDUUTRLehfNSRBgFTfOD6vL8Al0S69w7j0mFk0k2JPUnExCZLYOlT1Nw4OucxcIw/exec',
   // Le code d'accès n'est jamais écrit ici : il est demandé à l'écran et gardé sur l'appareil (clé KEYSTORE).
 };
-const BASE = CONN.sheet, BRIDGE = CONN.pont, KEYSTORE = 'cle2027';
+const BASE = CONN.sheet, BRIDGE = CONN.pont, KEYSTORE = IS_TEST ? 'cle2027test' : 'cle2027';
 const GIDS = ['509099679', '305479065', '179035661', '566111621', '383224527', '473616955']; // Lieux, Trajet, Liens, Voyageurs, Votes, Régions (recognised by their headings; all but Lieux and Trajet are optional)
 // ===== VOYAGES : plusieurs voyages dans le même Google Sheet (colonne « ID voyage »). Le voyage ouvert est mémorisé par appareil. =====
 const VOY_KEY = 'voyage2027' + (IS_TEST ? 'test' : '');
@@ -1482,13 +1482,40 @@ function connDesc(t) {
   if (hasConn && /vol direct/.test(n) && /(sinon|ou a defaut|si disponible)/.test(n)) return 'direct si possible';
   if (hasConn) {
     const m = t.match(/(?:correspondance|escale|connexion)s?\s+(?:à|a|au)\s+([^,;.:(→]+?)(?:\s*\(([A-Z]{3})\))?\s*(?=$|[,;.:→(]|\s+(?:puis|sous|sauf|avec|environ|pour|vers)\b)/i);
-    if (m && !/^l[’']étranger/i.test(m[1].trim())) { const city = m[1].trim().split('-')[0].trim(); return 'via ' + (m[2] ? city + ' ' + m[2] : m[1].trim()); }
+    if (m && !/^l[’']étranger/i.test(m[1].trim())) { const city = m[1].trim().split('-')[0].trim(); return 'via ' + (m[2] ? city + ' ' + m[2] : m[1].replace(/[\s)]+$/, '').trim()); }
     return 'avec correspondance';
   }
+  // two flights chained with « puis » (no word « correspondance ») : the first arrival is the connection
+  const chain = !noConn && t.match(/→\s*([^,;→(]+?)(?:\s*\(([A-Z]{3})\))?\s*,[^→]*?\bpuis\s+(?!autobus|train|auto\b|bus|taxi|rer|navette|voiture|flixbus|location|avion)[^→,;]*→/i);
+  if (chain) { const parts = chain[1].trim().split('-'), code = chain[2] || (parts[1] && /^[A-Z]{3}$/.test(parts[1].trim()) ? parts[1].trim() : ''); return 'via ' + parts[0].trim() + (code ? ' ' + code : ''); }
   return noConn || /direct/.test(n) ? 'vol direct' : '';
 }
 const connTxt = (t, sep = ' · ') => { const d = connDesc(t); return d ? sep + d : ''; };
 const MODE_FR = { train: 'Train', bus: 'Autobus', avion: 'Avion', nuit: 'Train de nuit', auto: 'Auto', bateau: 'Bateau' };
+// a leg is often several steps (« Train, A → B, puis Auto, B → C ») : each step keeps its own mode
+const STEP_START = /^(avion|train de nuit|train|autobus|bus|auto|voiture|bateau|ferry)\b/i;
+function legSteps(txt) {
+  const t = String(txt || '').trim(); if (!t) return [];
+  const raw = t.split(/,?\s+(?:puis|ensuite)\s+/i).flatMap((x) => x.split(/,\s+(?=(?:Avion|Train|Autobus|Auto|Voiture|Bateau|Ferry)\b)/)).map((x) => x.trim()).filter(Boolean);
+  const steps = [];
+  raw.forEach((seg, i) => {
+    const en = norm(seg).match(/\ben (train de nuit|train|autobus|bus|avion|bateau|ferry|voiture|auto)\b/);
+    const explicit = en ? en[1] : (STEP_START.test(seg) ? seg : '');
+    if (!explicit && i > 0 && steps.length) { steps[steps.length - 1].text += ', puis ' + seg; return; } // a taxi, a car drop-off… belongs to the step before
+    steps.push({ mode: legMode(explicit || seg), text: seg.replace(/^(avion|train de nuit|train|autobus|bus|auto|voiture|bateau|ferry)\b[,\s]*/i, '') || seg });
+  });
+  return steps;
+}
+function legModesTxt(txt, mode, dflt) {
+  const st = legSteps(txt);
+  if (st.length > 1) { const ms = []; st.forEach((x) => { if (ms[ms.length - 1] !== x.mode) ms.push(x.mode); }); if (ms.length > 1) return ms.map((m) => MODE_FR[m] || m).join(' + '); }
+  return MODE_FR[mode] || dflt;
+}
+function legHtml(txt) {
+  const st = legSteps(txt);
+  return st.length > 1 ? st.map((x) => '<div style="margin-top:3px"><b>' + esc(MODE_FR[x.mode] || x.mode) + '</b> · ' + esc(x.text) + '</div>').join('') : esc(txt);
+}
+
 let tlSel = 0;
 let tlZoom = 'route'; // « stop » quand la carte est centrée sur une étape, « route » quand elle montre tout le trajet
 const ZI_ROUTE = '<path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/>', ZI_STOP = '<circle cx="12" cy="12" r="10"/><path d="M22 12h-4M6 12H2M12 6V2M12 22v-4"/>';
@@ -1530,7 +1557,7 @@ function itinDraw() {
   const nightsTotal = lines.reduce((t, l) => t + (+l.nuits || 0), 0);
   { const b = tlBase(lines[tlSel]); if (b) L.circleMarker(b.at, { radius: 25, color: colOf(lines[tlSel]), weight: 3, fillColor: colOf(lines[tlSel]), fillOpacity: .15, interactive: false }).addTo(ringLayer); }
   const chosen = view.nom === ITIN.actif;
-  const det = (sum, txt) => `<details class="itl-d"><summary>${sum}</summary>${txt ? `<div>${esc(txt)}</div>` : ''}</details>`;
+  const det = (sum, txt) => `<details class="itl-d"><summary>${sum}</summary>${txt ? `<div>${legHtml(txt)}</div>` : ''}</details>`;
   const sw = ITIN.list.map((it, k) => `<button data-iv="${k}" aria-pressed="${it.nom === view.nom}"><span>${esc(it.nom)}</span><small>≈ ${fmtH(itinStats(it).all)}</small></button>`).join('');
   const staleTxt = itinStale(view) ? '<div class="itl-stale">⚠ Itinéraire à refaire : les bases du voyage ont changé depuis son calcul, alors l’ordre, les nuits et les trajets affichés ne sont plus à jour. Ouvrez « Itinéraire : ordre et nuits » et refaites le calcul.</div>' : '';
   // fixed top: which itinerary, the choice, the way through the stops, and where we are
@@ -1540,13 +1567,13 @@ function itinDraw() {
     <div class="itl-sum"><div class="itl-top"><div class="itl-big"><span class="itl-l">Transport total</span><span class="itl-v">≈ ${fmtH(st.all)}</span></div><span class="itl-l">${nightsTotal} nuits</span></div>
     <div class="itl-cells"><div><span class="itl-l">Vols</span><span class="itl-v">${fmtH(st.air)}</span></div><div><span class="itl-l">Sol</span><span class="itl-v">${fmtH(st.ground)}</span></div><div><span class="itl-l">Retour</span><span class="itl-v">${st.back ? fmtH(st.back) : '?'}</span></div><div><span class="itl-l">Plus long</span><span class="itl-v">${st.longest ? fmtH(st.longest) : '–'}</span>${st.longName ? `<small>${esc(st.longName)}</small>` : ''}</div></div></div>`;
   const first = lines[0], m0 = legMode(first.trajet || '');
-  h += `<div class="itl-row first"><div class="itl-sp"><div class="itl-dot ic">›</div></div>${det(`<b>Départ</b> · ${MODE_FR[m0] || 'Avion'}${first.heures ? ' ' + fmtH(+first.heures) : ''}${connDesc(first.trajet) ? `<span class="itl-tag">${esc(connDesc(first.trajet))}</span>` : ''}`, first.trajet || '')}</div>`;
+  h += `<div class="itl-row first"><div class="itl-sp"><div class="itl-dot ic">›</div></div>${det(`<b>Départ</b> · ${legModesTxt(first.trajet, m0, 'Avion')}${first.heures ? ' ' + fmtH(+first.heures) : ''}${connDesc(first.trajet) ? `<span class="itl-tag">${esc(connDesc(first.trajet))}</span>` : ''}`, first.trajet || '')}</div>`;
   let acc = 0;
   lines.forEach((l, i) => {
     const c = colOf(l), g = tlGroup(l), n = +l.nuits || 0;
     if (i > 0) {
       const hh = parseFloat(String(l.heures).replace(',', '.')) || 0, mode = legMode(l.trajet || '');
-      h += `<div class="itl-row" style="--c:${c}"><div class="itl-sp"></div>${det(`${MODE_FR[mode] || 'Train'}${hh ? ' ' + fmtH(hh) : ''}${hh > RT_LONG_H ? '<span class="itl-flag">long trajet</span>' : ''}`, l.trajet || '')}</div>`;
+      h += `<div class="itl-row" style="--c:${c}"><div class="itl-sp"></div>${det(`${legModesTxt(l.trajet, mode, 'Train')}${hh ? ' ' + fmtH(hh) : ''}${hh > RT_LONG_H ? '<span class="itl-flag">long trajet</span>' : ''}`, l.trajet || '')}</div>`;
     }
     const range = n > 1 ? `nº ${acc + 1}–${acc + n}` : n === 1 ? `nº ${acc + 1}` : '';
     acc += n;
@@ -1639,8 +1666,8 @@ async function rvwGo(which) {
   if (ITIN.list.length < 2) return;
   const AI = { claude: ['Claude', 'https://claude.ai/new'], gemini: ['Gemini', 'https://gemini.google.com/app'], chatgpt: ['ChatGPT', 'https://chatgpt.com/'] }[which];
   if (!AI) return;
+  await copyText(rvwRequest(RVV), 'rvwMsg', 'Demande copiée. Collez-la (Ctrl+V) dans ' + AI[0] + ', puis revenez ici choisir.'); // copy FIRST: once the other tab opens, this page loses focus and the browser refuses the copy
   try { window.open(AI[1], 'italieAvis'); } catch {}
-  await copyText(rvwRequest(RVV), 'rvwMsg', 'Demande copiée. Collez-la (Ctrl+V) dans ' + AI[0] + ', puis revenez ici choisir.');
 }
 async function itinClick(e) {
   const rv = e.target.closest('[data-rvw]'); if (rv) { rvwGo(rv.dataset.rvw); return; }
@@ -1661,6 +1688,39 @@ async function itinClick(e) {
     flySuppressed = true; model = buildModel(RAW.l, RAW.t, RAW.k, RAW.vo, RAW.vy, RAW.rg); render(); fitTripSoon();
   }
 }
+// ---- « Vérifier avec Claude » : après la réponse de ChatGPT, une demande de vérification est copiée puis Claude s’ouvre (rien n’est changé ici ; la version corrigée se recolle dans la même case)
+const VK = {
+  places: ['tlPaste2', 'Ce sont des fiches de lieux. Vérifie surtout : comment s’y rendre (liaison, durée, service), les prix, les horaires et les liens. Garde seulement des liens officiels qui existent vraiment ; corrige ou retire les autres.'],
+  discover: ['tlPaste3', 'Ce sont des régions et des lieux proposés. Vérifie que chaque lieu existe, qu’il est dans la bonne région et qu’il vaut le déplacement.'],
+  bases: ['bsPaste', 'Ce sont des bases où dormir. Vérifie l’accès en train ou en autobus, les durées de trajet et la pertinence de chaque base.'],
+  route: ['rtPaste', 'Ce sont des itinéraires (colonnes : Variante, Ordre, Région, Base, Nuits, Trajet, Heures, Pourquoi, Retour). Vérifie : chaque vol direct existe vraiment (aéroports, compagnie, saison), chaque durée de train ou d’autobus est réaliste, les correspondances sont possibles, et pas plus d’une location de voiture pour tout le voyage (signale les frais d’aller simple). Ne change ni les régions, ni les bases, ni le nombre de nuits, sauf erreur claire.']
+};
+function vkRequest(kind, text) {
+  const v = RVV || {}, per0 = String(($('tlvPeriode') && $('tlvPeriode').value) || v.periode || '').trim(), air = String(($('tlvAeroport') && $('tlvAeroport').value) || v.aeroport || '').trim();
+  return `Je prépare un voyage et ChatGPT m’a donné la réponse ci-dessous. Vérifie-la sur le web (sites officiels, transporteurs, guides établis) et corrige-la.
+
+VOYAGE : ${per0 ? tlPeriodeText(per0) : 'période non précisée'}${air ? ', départ de ' + air : ''}.
+
+CE QUE JE VEUX :
+(1) ${VK[kind][1]}
+(2) N’invente rien : si tu ne trouves pas une information, écris « à vérifier ».
+(3) Réponds en deux parties. D’abord, en quelques lignes, ce que tu as corrigé et pourquoi. Ensuite la réponse corrigée complète, dans UN SEUL bloc de code, avec EXACTEMENT le même format que l’original (mêmes séparateurs, mêmes colonnes, mêmes lignes), sans aucun autre texte dans ce bloc : je le recopie tel quel dans mon application.
+(4) Si tout est correct, dis-le et recopie la réponse sans la changer.
+
+RÉPONSE DE CHATGPT À VÉRIFIER :
+${text}`;
+}
+Object.entries(VK).forEach(([kind, [id]]) => {
+  const ta = $(id), lab = ta && ta.closest('label'); if (!lab) return;
+  lab.insertAdjacentHTML('afterend', '<div class="small" style="margin:4px 0"><button type="button" class="linkb" style="background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer" data-vk="' + kind + '">Vérifier avec Claude</button> <span class="small" id="vkMsg_' + kind + '"></span></div>');
+});
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-vk]'); if (!b) return;
+  const kind = b.dataset.vk, ta = $(VK[kind][0]), msg = $('vkMsg_' + kind), t = ta ? ta.value.trim() : '';
+  if (!t) { msg.textContent = 'Collez d’abord la réponse de ChatGPT dans la case ci-dessus.'; return; }
+  await copyText(vkRequest(kind, t), 'vkMsg_' + kind, 'Demande copiée. Collez-la (Ctrl+V) dans Claude ; recollez ici sa version corrigée (le bloc de code).'); // copy FIRST, then open the other tab
+  try { window.open('https://claude.ai/new', 'italieAvis'); } catch {}
+});
 $('panel').addEventListener('click', itinClick);
 const modeCtl = L.control({ position: 'topright' });
 modeCtl.onAdd = () => {
@@ -3612,8 +3672,9 @@ async function tlCopy(kind, vals, msgId) {
   } catch (e) { $(msgId).textContent = 'Impossible de charger les demandes : ' + e.message; return false; }
 }
 // open ChatGPT in a new tab right after a click (the tab is opened first, because browsers only allow that during the click)
-function openGptTab() { if (gptWin && Date.now() - gptWinAt < 4000) return gptWin; try { return window.open('about:blank', 'italieGpt'); } catch { return null; } } // same tab name every time: the one ChatGPT tab is reused
-function sendGptTab(w, ok) { if (!w) return; if (ok && w === gptWin && Date.now() - gptWinAt < 4000) return; if (ok) { try { w.location.href = 'https://chatgpt.com/'; } catch {} } else { try { w.close(); } catch {} } }
+const gptBlank = (w) => { try { return w.location.href === 'about:blank'; } catch { return false; } }; // a tab already on ChatGPT is cross-origin: reading it throws
+function openGptTab() { if (gptWin && !gptWin.closed && Date.now() - gptWinAt < 4000) return gptWin; let w = null; try { w = window.open('', 'italieGpt'); } catch {} if (w) { gptWin = w; gptWinAt = Date.now(); } return w; } // same tab name every time; an empty address never reloads a tab that is already open
+function sendGptTab(w, ok) { if (!w) return; if (gptBlank(w)) { if (ok) { try { w.location.href = 'https://chatgpt.com/'; } catch {} } else { try { w.close(); } catch {} } } else if (ok) { try { w.focus(); } catch {} } } // new tab: go to ChatGPT; tab already open: just bring it forward, the conversation stays
 // scroll helpers: the Research window always puts what is being worked on in view
 const toolsBox = () => $('tools').querySelector('.help');
 function tlTop() { const b = toolsBox(); if (b) b.scrollTo({ top: 0, behavior: 'smooth' }); }
@@ -3653,7 +3714,10 @@ function findExisting(name) {
 }
 function tlSummary() {
   const rows = tsvRows($('tlPaste2').value);
-  tl.cards = rows.filter((r) => r.length >= 6).map((r) => ({ 'Lieu': r[0], 'Aperçu': researchToHtml(para(stripLabel(r[1]))), "Comment s'y rendre": researchToHtml(para(stripLabel(r[2]))), 'Quoi faire': researchToHtml(para(stripLabel(r[3]))), 'Trucs et astuces': researchToHtml(para(stripLabel(r[4])), 'tips'), 'Pour en savoir plus': cleanLinkList(stripLabel(r[5])) }));
+  const allCards = rows.filter((r) => r.length >= 6).map((r) => ({ 'Lieu': r[0], 'Aperçu': researchToHtml(para(stripLabel(r[1]))), "Comment s'y rendre": researchToHtml(para(stripLabel(r[2]))), 'Quoi faire': researchToHtml(para(stripLabel(r[3]))), 'Trucs et astuces': researchToHtml(para(stripLabel(r[4])), 'tips'), 'Pour en savoir plus': cleanLinkList(stripLabel(r[5])) }));
+  // a closing note written as a row (« RECTIFICATIFS IMPORTANTS ¦¦ … ») is not a place: it is shown as ignored and never saved
+  const notPlace = (n) => /^(rectificatifs?( importants?)?|corrections?|notes?|remarques?|avertissements?|important|sources?|conclusion|en résumé)$/i.test(String(n).trim()) || (n.length >= 8 && n === n.toUpperCase() && n !== n.toLowerCase() && /\s/.test(n));
+  const ignored = allCards.filter((c) => notPlace(c['Lieu'])); tl.cards = allCards.filter((c) => !notPlace(c['Lieu']));
   const bad = rows.filter((r) => r.length > 1 && r.length < 6).length;
   const known = new Set(model.places.map((p) => norm(p.name)).concat(model.skipped.map((x) => norm(x.name))));
   const out = [];
@@ -3663,6 +3727,7 @@ function tlSummary() {
   nearD.forEach(([n, ex]) => out.push(`<div class="err">« ${esc(n)} » existe déjà dans le voyage sous le nom « ${esc(ex)} » : il ne sera pas enregistré (pas de doublon).</div>`));
   if (tl.cards.length) out.push(`<div>${fresh.length} nouveau${fresh.length > 1 ? 'x' : ''}, ${old.length} mis à jour.</div>`);
   if (bad) out.push(`<div class="err">${bad} ligne${bad > 1 ? 's' : ''} illisible${bad > 1 ? 's' : ''} (chaque lieu doit avoir 6 colonnes séparées par « ¦¦ » ou par des tabulations).</div>`);
+  ignored.forEach((c) => out.push('<div class="err">Ignoré (ce n’est pas un lieu) : « ' + esc(c['Lieu']) + ' ».</div>'));
   $('tlSummary').innerHTML = out.join('');
   plSync();
 }
@@ -3934,7 +3999,8 @@ $('tlHelpClose').addEventListener('click', () => $('tlHelpDlg').close());
 // Counts what the description names: lines like « Région : lieu, lieu ». Free text without such lines counts as nothing (no warning).
 function descCount(text) {
   let regions = 0, places = 0, maxPlaces = 0;
-  String(text || '').split('\n').forEach((l) => {
+  String(text || '').split('\n').forEach((l0) => {
+    const l = l0.replace(/\([^)]*\)/g, ' '); // what is in parentheses (details, notes) is not a separate place
     const m = l.match(/^\s*[-•*]?\s*([^:\n]{2,60}?)\s*:\s*(.+)$/);
     if (!m) return;
     if (m[1].trim().split(/\s+/).length > 4 || /^(nous|je|on|nos|notre|mon|ma|mes|il|elle|vous|votre|les|le|la|un|une)\b/i.test(m[1].trim())) return;
@@ -3997,7 +4063,7 @@ const tlDiscGo = async (update, mode) => {
     $('tlTMtxt').innerHTML = 'Votre description nomme <b>' + c.regions + ' régions</b> et <b>' + c.places + ' lieux</b>. Vous pouvez réduire votre description vous-même, ou tout garder : ChatGPT regroupera vos lieux par base de séjour (il y aura beaucoup de lieux à étudier région par région).';
     $('tlTooMuch').showModal(); return;
   }
-  const ok = !/err/.test($('tlMsgD').className); if (!ok) return; const w = openGptTab(); sendGptTab(w, true); tlBig('ok', '✓ Demande copiée' + (w ? '<br><span style="font-size:15px;font-weight:600">ChatGPT s’ouvre dans un nouvel onglet : collez (Ctrl+V)</span>' : ''), 3500); $('tlMsgD').innerHTML = w ? '' : 'Demande copiée. <a href="https://chatgpt.com/" target="_blank" rel="noopener">Ouvrir ChatGPT ↗</a> puis collez.'; tlGoStep(3);
+  const ok = !/err/.test($('tlMsgD').className); if (!ok) return; const w = openGptTab(); sendGptTab(w, true); tlBig('ok', '✓ Demande copiée' + (w ? '<br><span style="font-size:15px;font-weight:600">ChatGPT : collez la demande (Ctrl+V)</span>' : ''), 3500); $('tlMsgD').innerHTML = w ? '' : 'Demande copiée. <a href="https://chatgpt.com/" target="_blank" rel="noopener">Ouvrir ChatGPT ↗</a> puis collez.'; tlGoStep(3);
 };
 $('tlDiscNew').addEventListener('click', () => tlDiscGo(false));
 $('tlTMself').addEventListener('click', () => { $('tlTooMuch').close(); tlGoStep(1); setTimeout(() => { const d = $('tlvSouhaits'); if (d) d.focus(); }, 250); });
@@ -4136,14 +4202,20 @@ function tlRenderQueue() {
   const active = order.find((n) => cnt[n]) || '';
   const sel = $('tlBaseP');
   const opt = (v, label) => '<option value="' + esc(v) + '">' + esc(label || v) + '</option>';
+  const prevSel = sel.value;
   sel.innerHTML = model.hubs.map((h) => opt(h.name)).join('') + opt(NOT_DECIDED, 'Pas encore décidée');
-  sel.value = active || NOT_DECIDED;
+  sel.value = (!active && tl.baseTouched && [...sel.options].some((o) => o.value === prevSel)) ? prevSel : (active || NOT_DECIDED);
   tl.items = all.filter((q) => q.rg === sel.value);
   // a région just opened has all its waiting places ticked; after that the ticks are the user's
   if (tl.autoFor !== sel.value) { tl.items.forEach((q) => tl.checked.add(norm(q.name))); tl.autoFor = sel.value; }
   $('tlQueue').innerHTML = tl.items.length
     ? '<div class="picks">' + tl.items.map((q, j) => '<span class="pq"><label><input type="checkbox" data-q="' + j + '"' + (tl.checked.has(norm(q.name)) ? ' checked' : '') + '> <b>' + esc(q.name) + '</b></label><button type="button" class="pqx" data-qx="' + j + '" title="Ne pas étudier ce lieu" aria-label="Retirer de la liste : ' + esc(q.name) + '">×</button></span>').join('') + '</div>'
     : '<div class="small" style="margin-top:6px">Rien en attente pour cette région.</div>';
+  { // places already in this région that still have none of the four texts: offered for a full card (the answer updates them, nothing is duplicated)
+    const incomplete = sel.value === NOT_DECIDED ? [] : model.places.filter((p) => p.st !== 'aside' && p.hub && !p.hub.other && norm(p.hub.name) === norm(sel.value) && !seen.has(norm(p.name)) && !p.apercu && !p.acces && !p.faire && !p.trucs.length);
+    tl.incomplete = incomplete.map((p) => ({ name: p.name, at: p.at, by: 'Complément', region: p.hub.name }));
+    if (incomplete.length) $('tlQueue').innerHTML += '<div class="small" style="margin-top:10px">' + incomplete.length + ' lieu' + (incomplete.length > 1 ? 'x' : '') + ' de cette région ' + (incomplete.length > 1 ? 'n’ont' : 'n’a') + ' pas de fiche complète : ' + incomplete.map((p) => esc(p.name)).join(', ') + '. <button type="button" class="linkb" id="tlIncAdd">Ajouter à la liste pour les étudier</button></div>';
+  }
   tl.creating = all.some((q) => q.by === 'Discover');
   tl.plLeft = order.filter((n) => cnt[n]).length;
   $('tlPlHeadTxt').textContent = active ? 'Région ' + (order.indexOf(active) + 1) + ' sur ' + order.length + ' · ' + (active === NOT_DECIDED ? 'sans région' : active) : 'Création du voyage';
@@ -4265,6 +4337,7 @@ $('tlClose').addEventListener('click', () => $('tools').close());
 document.querySelectorAll('#tools .tltabs button').forEach((b) => b.addEventListener('click', () => tlSetPath(b.dataset.tl)));
 $('tlQueue').addEventListener('click', (e) => { const x = e.target.closest('[data-qx]'); if (!x) return; const q = tl.items[+x.dataset.qx]; if (!q) return; tl.dismissed.add(norm(q.name)); tl.checked.delete(norm(q.name)); tlRenderQueue(); plSync(); });
 $('tlQueue').addEventListener('change', (e) => { const c = e.target.closest('[data-q]'); if (!c) return; const n = norm(tl.items[+c.dataset.q].name); if (c.checked) tl.checked.add(n); else tl.checked.delete(n); tlAutoBase(); plSync(); });
+$('tlQueue').addEventListener('click', (e) => { if (!e.target.closest('#tlIncAdd')) return; (tl.incomplete || []).forEach((q) => { tl.dismissed.delete(norm(q.name)); if (!tl.queue.some((x) => norm(x.name) === norm(q.name))) tl.queue.push(q); tl.checked.add(norm(q.name)); }); tlRenderQueue(); plSync(); });
 $('tlNewPlaces').addEventListener('input', plSync);
 $('tlBaseP').addEventListener('change', () => { tl.baseTouched = true; tlRenderQueue(); });
 $('tlCopyLieuP').addEventListener('click', async () => {
@@ -4276,7 +4349,7 @@ $('tlCopyLieuP').addEventListener('click', async () => {
   const ok = await tlCopy('lieu', { LIEUX: names.join(', '), BASE: baseOfRegion($('tlBaseP').value), PERIODE: tlPeriodeText($('tlvPeriode').value) }, 'tlMsg3');
   const w = ok ? openGptTab() : null; sendGptTab(w, ok);
   if (ok) { tl.plCopied = true; plStepCalc(); }
-  if (ok) tlBig('ok', '✓ Demande copiée' + (w ? '<br><span style="font-size:15px;font-weight:600">ChatGPT s’ouvre dans un nouvel onglet : collez (Ctrl+V)</span>' : ''), 3500);
+  if (ok) tlBig('ok', '✓ Demande copiée' + (w ? '<br><span style="font-size:15px;font-weight:600">ChatGPT : collez la demande (Ctrl+V)</span>' : ''), 3500);
   if (ok) $('tlMsg3').innerHTML = w ? '' : '✓ Demande copiée. <a href="https://chatgpt.com/" target="_blank" rel="noopener">Ouvrir ChatGPT ↗</a> puis collez.';
   if (ok && skipNote) $('tlMsg3').innerHTML += (w ? '' : ' ') + skipNote.trim();
 });
@@ -4553,7 +4626,7 @@ function copyPrompt(t, msgId, done) { // true = copied, false = cancelled
     let fin = false; const end = (v) => { if (fin) return; fin = true; $('rvGo').onclick = $('rvCancel').onclick = $('rvClose').onclick = null; d.onclose = null; if (d.open) d.close(); resolve(v); };
     $('rvGo').onclick = async () => {
       const edited = $('rvText').value;
-      try { gptWin = window.open('https://chatgpt.com/', 'italieGpt'); gptWinAt = Date.now(); } catch { gptWin = null; }
+      try { sendGptTab(openGptTab(), true); } catch { gptWin = null; }
       await copyText(edited, msgId, done); end(true);
     };
     $('rvCancel').onclick = $('rvClose').onclick = () => { const m = $(msgId); if (m) m.textContent = 'Demande annulée : rien n’a été copié.'; end(false); };
